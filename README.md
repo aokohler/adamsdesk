@@ -1,4 +1,4 @@
-# Adam's Desk
+# Adam Kohler's website
 
 Making life easier with AI. GitHub Pages serves this main folder. Everything you edit is in `src`.
 

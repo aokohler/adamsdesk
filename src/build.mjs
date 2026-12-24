@@ -11,7 +11,7 @@ const SECTIONS=[['work','Work'],['consulting','Consulting'],['about','About'],['
 // L = link builder: real pages for the site, #names for the preview
 const nav=L=>`<header><nav aria-label="Main"><a class="me" href="${L.home()}">${C.name}</a>${SECTIONS.map(([i,t])=>`<a href="${L.home(i)}">${t}</a>`).join('')}<a href="${L.blog()}">Blog</a><time aria-hidden="true"></time></nav></header>`;
 const CI={Email:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/>',LinkedIn:'<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',GitHub:'<path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>'};
-const foot=()=>`<footer><span>© ${posts[0].date.slice(0,4)} Adam</span>${C.umami.publicStatsUrl?`<a href="${C.umami.publicStatsUrl}">Traffic</a>`:''}</footer>`;
+const foot=()=>`<footer><span>© ${posts[0].date.slice(0,4)} Adam Kohler</span>${C.umami.publicStatsUrl?`<a href="${C.umami.publicStatsUrl}">Traffic</a>`:''}</footer>`;
 const win=(t,h,id='')=>`<section class="win"${id?` id="${id}"`:''}><div class="tb"><span>${t}</span></div><div class="in">${h}</div></section>`;
 const ABOUT='<h2>I trained as a lawyer and now build tools</h2><p>I studied philosophy, qualified as a solicitor in England and Wales, and left my job in September 2026 to build software and advise law firms.</p><p>I work with Claude, Supabase and Python. I decide what gets built and test that it works.</p>';
 const CONSULT=L=>`<h2>Legal tech consulting</h2><p>I help law firms get more out of the software they already have. I sit with each team, see how the work really gets done, then fix what slows it down.</p><p><a href="${L.home('contact')}" data-umami-event="consulting-contact">Talk to me about it</a></p>`;
@@ -41,14 +41,14 @@ const BAR=`<script>{const b=document.getElementById('bar'),d=document.documentEl
 const page=(title,desc,up,path,main,L)=>`<!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><title>${esc(title)}</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="${esc(desc)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website">
-${C.url?`<meta property="og:image" content="${C.url}/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Adam’s Desk: Making life easier with AI, beside a night skyline"><meta property="og:site_name" content="${C.name}"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="${C.url}/${path}"><meta property="og:url" content="${C.url}/${path}"><link rel="alternate" type="application/rss+xml" href="${C.url}/feed.xml">`:''}
+${C.url?`<meta property="og:image" content="${C.url}/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Adam Kohler: Making life easier with AI, beside a night skyline"><meta property="og:site_name" content="${C.name}"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="${C.url}/${path}"><meta property="og:url" content="${C.url}/${path}"><link rel="alternate" type="application/rss+xml" href="${C.url}/feed.xml">`:''}
 <meta name="theme-color" content="#000000"><link rel="stylesheet" href="${up}style.css">
 ${C.umami.websiteId?`<script defer src="${C.umami.script}" data-website-id="${C.umami.websiteId}"></script>`:''}</head><body${path?"":` class="home"`}><div id="bar"></div><a class="skip" href="#main">Skip to content</a>
 ${nav(L)}<main id="main">${main}</main>${foot()}${path?'':`<script src="scroll.js"></script><script src="desk.js"></script>`}${BAR}</body></html>`;
 for(const d of['blog','fonts'])fs.rmSync('../'+d,{recursive:true,force:true});
 const out=(f,t)=>{fs.mkdirSync('../'+f.split('/').slice(0,-1).join('/'),{recursive:true});fs.writeFileSync('../'+f,t)};
 const site=up=>({home:i=>(up||'./')+(i?'#'+i:''),blog:()=>up+'blog/',post:s=>up+`blog/${s}/`});
-const D='Adam builds tools with AI for problems he comes across, and writes about how they turn out.';
+const D='Adam Kohler builds tools with AI for problems he comes across, and writes about how they turn out.';
 out('style.css',FACE+css);fs.mkdirSync('../fonts',{recursive:true});fs.cpSync('fonts','../fonts',{recursive:true});out('.nojekyll','');out('scroll.js',scrollJs);fs.copyFileSync('share.png','../share.png');out('desk.js',deskJs);
 let L=site('');out('index.html',page(C.name,D,'','',homePage(L),L));
 L=site('../');out('blog/index.html',page('Journal · '+C.name,D,'../','blog/',blogPage(L),L));
