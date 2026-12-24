@@ -12,11 +12,12 @@ const glyph=()=>{const c=document.createElement('canvas');c.width=c.height=400;c
  const d=g.getImageData(0,0,400,400).data,a=[];for(let y=4;y<400;y+=8)for(let x=4;x<400;x+=8)if(d[(y*400+x)*4+3]>128)a.push([x,y,5.4,R()<.08?B:W,.75+R()*.25]);return a};
 const page=()=>{const a=[];for(let y=0;y<44;y++)for(let x=0;x<33;x++){const X=70+x*8,Y=26+y*8,fold=x+(-y)>25;if(fold)continue;const edge=x===0||y===0||x===32||y===43||x-y===25||(x>25&&y===7)||(x===25&&y<8);
  const line=x>4&&x<28&&((y===12&&x<20)||(y>15&&y<33&&y%4===0&&x<(y===32?17:28)));const seal=Math.hypot(x-24,y-37)<3.2,sign=y===38&&x>4&&x<16;if(edge||line||seal||sign)a.push([X,Y,seal?6.4:5.2,seal?B:W,edge?.6:.95])}return a};
+const chart=()=>{const a=[];for(let c=0;c<15;c++){const h=Math.round(3+33*Math.exp(-Math.pow((c-7)/3.6,2))),odd=c===10,top=odd?h+9:h;for(let y=0;y<top;y++)for(let x=0;x<2;x++)a.push([17+c*26+x*9-4,386-y*9,odd?6.6:5.6,odd?B:W,odd?1:.35+.5*y/h])}return a};
 const seats=()=>{const a=[];
  for(let y=0;y<7;y++)for(let x=0;x<19;x++){const u=(x-9)/9;if(y<6-3*u*u+.01)a.push([200+(x-9)*8,8+y*8,5.4,W,.95])}
  for(let r=0;r<12;r++){const q=128+r*21,n=Math.floor(q*1.8/14);for(let i=0;i<n;i++){const t=Math.PI/2+(i-(n-1)/2)*(1.8/n),x=200+q*Math.cos(t),y=q*Math.sin(t)+20;if(x>6&&x<394&&y<396){const m=Math.floor(n/2),hit=r===6&&(i===m+2||i===m+3),near=r>4&&r<8&&i>m-1&&i<m+6;a.push([x,y,hit?13:7,hit?B:G,hit?1:near?.32:.62])}}}return a};
 const dust=()=>[R()*400,R()*400,1.6,G,.0];
-const first=pad(city(),dust),shapes=[first,pad(page(),dust),pad(glyph(),dust),pad(seats(),dust),first.map(p=>p[4]?[p[0],p[1],5,R()<.1?B:W,.8+R()*.2]:p)];
+const first=pad(city(),dust),shapes=[first,pad(page(),dust),pad(chart(),dust),pad(glyph(),dust),pad(seats(),dust),first.map(p=>p[4]?[p[0],p[1],5,R()<.1?B:W,.8+R()*.2]:p)];
 const order=first.map(()=>R()),swing=first.map(()=>R()-.5),wake=first.map(()=>R());
 let w=0,h=0,box,cur=-1,raf=0;
 const want=()=>{const r=root.getBoundingClientRect();return Math.max(0,Math.min(S-1,-r.top/((r.height-innerHeight)/(S-1))||0))};

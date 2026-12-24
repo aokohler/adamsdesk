@@ -1,15 +1,15 @@
 # Adam's Desk
 
-Making life easier with AI. The live site is the `docs` folder, served by GitHub Pages.
+Making life easier with AI. GitHub Pages serves this main folder. Everything you edit is in `src`.
 
 ## Add a post
 
-1. Copy `posts/hebrew-app.html` to a new file. Its name becomes the web address.
+1. Copy `src/posts/hebrew-app.html` to a new file. Its name becomes the web address.
 2. Edit the title, date, tags and summary on the first line, then the text below it.
-3. Run `node build.mjs` and push.
+3. Run `node src/build.mjs` and push.
 
 ## Turn on visit counting
 
-Put your Umami website ID in `site.config.json` under `websiteId`, run `node build.mjs` and push.
+Put your Umami website ID in `src/site.config.json` under `websiteId`, run `node src/build.mjs` and push.
 
-Never edit files in `docs` by hand, because each build replaces them.
+Only edit files in `src`. Each build replaces the ones outside it.

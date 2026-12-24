@@ -1,4 +1,4 @@
-@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}@font-face{font-family:Newsreader;src:url(fonts/newsreader.woff2) format('woff2');font-weight:200 800;font-display:swap}:root{color-scheme:dark;--bg:#000;--ink:#f6f4f0;--soft:#a9a7a3;--line:#34332f;--win:#0b0b0b;--acc:#8fb0ff;--bar:49px;--serif:Newsreader,Georgia,serif}
+:root{color-scheme:dark;--bg:#000;--ink:#f6f4f0;--soft:#a9a7a3;--line:#34332f;--win:#0b0b0b;--acc:#8fb0ff;--bar:49px;--serif:Newsreader,Georgia,serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Archivo,system-ui,sans-serif;overflow-x:clip}
@@ -36,7 +36,7 @@ nav .me{white-space:nowrap}
 .icons{display:flex;gap:clamp(0px,1.2vw,8px);margin:8px 0 0 -8px}
 .icon{flex:0 0 auto;min-width:58px;padding:8px 3px;background:none;border:1px solid transparent;border-radius:3px;display:grid;justify-items:center;gap:6px;font-size:13px;line-height:1.2;text-decoration:none}
 .icon:hover{border-color:var(--line);background:#111}.icon svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.1}.icon svg .a{fill:var(--acc);stroke:none}.icon svg .f{fill:currentColor;stroke:none}
-#scrolly.on{height:620vh}
+#scrolly.on{height:750vh}
 .on .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .on #lights{display:block;position:absolute;inset:0;width:100%;height:100%}
 .on .step{position:absolute;inset:0 0 auto;padding-block:68px 0;will-change:transform,opacity}
