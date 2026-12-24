@@ -19,8 +19,11 @@ addEventListener('scroll',()=>{if(w&&Math.abs(scrollY-y0)>140)shut()},{passive:t
 addEventListener('hashchange',()=>shut());
 const boot=document.getElementById('boot');try{if(sessionStorage.getItem('booted'))boot.remove();sessionStorage.setItem('booted','1')}catch{}
 boot.onclick=()=>boot.remove();
-// About, Stack and Contact close too; their menu links bring them back.
+// About and Stack close too; their menu links bring them back.
 document.querySelectorAll('.stackw .win').forEach(w=>{const link=document.querySelector(`nav a[href$="#${w.id}"]`),d=document.documentElement;
- link.addEventListener('click',()=>w.hidden=false);
+ link.addEventListener('click',e=>{w.hidden=false;if(location.hash==='#'+w.id){e.preventDefault();dispatchEvent(new Event('hashchange'))}});
  w.querySelector('.x').onclick=()=>{const y=scrollY,h=d.scrollHeight,top=w.parentElement.getBoundingClientRect().top+y-30;w.hidden=true;scrollTo(0,Math.min(y,Math.max(top,y-(h-d.scrollHeight))));link.focus({preventScroll:true})}});
+// Land on a stacked window where it really sits, not where it is stuck.
+const land=()=>{const t=document.getElementById(location.hash.slice(1));if(!t?.matches('.stackw .win'))return;t.hidden=false;t.style.position='static';t.scrollIntoView();t.style.position=''};
+addEventListener('hashchange',land);land();
 }
