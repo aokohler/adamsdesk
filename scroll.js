@@ -14,7 +14,7 @@ const page=()=>{const a=[];for(let y=0;y<44;y++)for(let x=0;x<33;x++){const X=70
  const line=x>4&&x<28&&((y===12&&x<20)||(y>15&&y<33&&y%4===0&&x<(y===32?17:28)));const seal=Math.hypot(x-24,y-37)<3.2,sign=y===38&&x>4&&x<16;if(edge||line||seal||sign)a.push([X,Y,seal?6.4:5.2,seal?B:W,edge?.6:.95])}return a};
 const seats=()=>{const a=[];for(let r=0;r<13;r++){const q=120+r*21,n=Math.floor(q*1.9/13);for(let i=0;i<n;i++){const t=Math.PI/2+(i-(n-1)/2)*(1.9/n),x=200+q*Math.cos(t),y=q*Math.sin(t)-4;if(x>4&&x<396){const hit=r===8&&(i===Math.floor(n/2)+3||i===Math.floor(n/2)+4);a.push([x,y,hit?12:7,hit?B:G,hit?1:.62])}}}return a};
 const dust=()=>[R()*400,R()*400,1.6,G,.0];
-const first=pad(city(),dust),shapes=[first,pad(glyph(),dust),pad(page(),dust),pad(seats(),dust),first.map(p=>p[4]?[p[0],p[1],5,R()<.1?B:W,.8+R()*.2]:p)];
+const first=pad(city(),dust),shapes=[first,pad(page(),dust),pad(glyph(),dust),pad(seats(),dust),first.map(p=>p[4]?[p[0],p[1],5,R()<.1?B:W,.8+R()*.2]:p)];
 const order=first.map(()=>R()),swing=first.map(()=>R()-.5),wake=first.map(()=>R());
 let w=0,h=0,box,cur=-1,raf=0;
 const want=()=>{const r=root.getBoundingClientRect();return Math.max(0,Math.min(S-1,-r.top/((r.height-innerHeight)/(S-1))||0))};
