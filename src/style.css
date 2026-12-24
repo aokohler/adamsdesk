@@ -40,8 +40,10 @@ nav .me{white-space:nowrap}
 /* stacked windows */
 .stackw{max-width:900px;margin:auto;padding:40px 12px 90px}
 .stackw .win{position:sticky;margin-bottom:46vh;padding-bottom:6px}.stackw .win:nth-of-type(1){top:70px}.stackw .win:nth-of-type(2){top:114px}.stackw .win:nth-of-type(3){top:158px;margin-bottom:0}
+.stackw{overflow-anchor:none}.stackw .win:not(:has(~ .win:not([hidden]))){margin-bottom:0}
 .tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px 22px;margin:18px 0 0}.tools dt{font-weight:560}.tools dd{margin:0;color:var(--soft);font-size:14.5px;line-height:1.45}
 .links{margin-top:20px}.links a{display:flex;justify-content:space-between;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;font-size:17px}
+.links a{align-items:center;gap:14px}.links a span:last-child{margin-left:auto}.links svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}.links a:hover svg{color:var(--acc)}
 /* the desk */
 .see{display:inline-flex;align-items:center;gap:14px;min-height:54px;padding:0 24px;margin-top:24px;border:0;border-radius:3px;background:var(--ink);color:#000;font-size:17px;font-weight:560;transition:background .2s}.see:hover{background:var(--acc)}.see span,.list i{transition:transform .2s;font-style:normal}.see:hover span,.list li>*:hover i{transform:translateX(5px)}
 .hint{margin:12px 0 0;font-size:14px;color:var(--soft)}

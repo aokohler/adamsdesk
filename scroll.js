@@ -6,28 +6,50 @@ let seed=7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
 const W=[246,244,240],G=[120,120,120],B=[143,176,255];
 const pad=(a,f)=>{while(a.length<N)a.push(f(a.length));return a.length>N?a.filter((_,i)=>Math.floor(i*N/a.length)!==Math.floor((i-1)*N/a.length)):a};
 // Every shape is drawn in a 400 x 400 box: [x, y, size, colour, brightness]
-const city=()=>{const a=[],H=[[2,34,120],[42,40,190],[88,56,372,'r'],[152,54,322,'t'],[214,52,282,'s'],[274,46,170],[326,30,104],[360,38,140]];
- for(const[x,w,h,k]of H){const n=Math.floor(w/8);for(let y=396;y>400-h;y-=9)for(let i=0;i<n;i++){const u=(i+.5)/n,t=400-y,cut=k==='r'?h-26*Math.pow(2*u-1,2):k==='t'?h-Math.abs(u-.6)*46:h;if(t<cut&&R()<.76)a.push([x+i*8+4,y,4.4,W,.25+R()*.75])}}return a};
+// The city: a round, a three-sided and a square tower, after the Azrieli towers in Tel Aviv, with lower blocks around them.
+const H=[[4,40,96],[48,36,168],[88,58,352,'r'],[154,52,318,'t'],[214,54,288,'s'],[276,40,196],[320,32,128],[356,40,158]];
+const dip=(k,u)=>k==='r'?9*Math.pow(2*u-1,2):k==='t'?Math.abs(u-.6)*20:0;
+const far=[];for(let x=-1400;x<1800;){const b=Math.round(20+R()*26),t=R(),l=[];for(let y=10;y<100;y+=9)for(let i=5;i<b-4;i+=8)if(R()<.2)l.push([x+i,y]);far.push([x,b,t,l]);x+=b}
+const town=v=>{const k=box[2],tall=w>760?22:64,L=-box[0]/k,E=(w-box[0])/k;cx.save();cx.globalAlpha=v;cx.translate(box[0],box[1]);cx.scale(k,k);cx.lineWidth=1/k;cx.lineJoin='round';
+ for(const[x,b,t,l]of far){if(x+b<L||x>E)continue;const q=26+t*tall;cx.fillStyle='#050505';cx.strokeStyle='#2b2a27';cx.fillRect(x,400-q,b,q);cx.strokeRect(x,400-q,b,q);cx.fillStyle='#5c5a55';for(const[X,y]of l)if(y<q-6)cx.fillRect(X-1.3,400-y-1.3,2.6,2.6)}
+ cx.strokeStyle='#66645f';
+ for(const[x,b,q,s]of H){const T=400-q,n=Math.floor(b/9),e=s==='t'?.6:s==='s'?4/6:(n-1)/n;
+  cx.beginPath();cx.moveTo(x,400);for(let i=0;i<=20;i++)cx.lineTo(x+b*i/20,T+dip(s,i/20));cx.lineTo(x+b,400);cx.closePath();cx.fillStyle='#121211';cx.fill();
+  if(s!=='r'){cx.fillStyle='#080808';cx.beginPath();cx.moveTo(x+b*e,400);cx.lineTo(x+b*e,T+dip(s,e));cx.lineTo(x+b,T+dip(s,1));cx.lineTo(x+b,400);cx.fill()}
+  cx.beginPath();cx.moveTo(x,400);for(let i=0;i<=20;i++)cx.lineTo(x+b*i/20,T+dip(s,i/20));cx.lineTo(x+b,400);if(s!=='r'){cx.moveTo(x+b*e,400);cx.lineTo(x+b*e,T+dip(s,e))}
+  if(s==='r'){cx.moveTo(x+b/2-9,T);cx.lineTo(x+b/2-9,T-6);cx.lineTo(x+b/2+9,T-6);cx.lineTo(x+b/2+9,T);cx.moveTo(x+b/2,T-6);cx.lineTo(x+b/2,T-30)}
+  else if(!s){cx.rect(x+6,T-7,11,7)}cx.stroke()}
+ cx.beginPath();cx.moveTo(L,400);cx.lineTo(E,400);cx.stroke();cx.fillStyle='#8fb0ff';cx.fillRect(114.5,15.5,5,5);cx.restore()};
+const city=()=>{const a=[];
+ for(const[x,w,h,k]of H){const n=Math.floor(w/9);for(let t=10;t<h-7;t+=10)for(let i=0;i<n;i++){const g=(i-(n-1)/2)*.46,u=k==='r'?.5+.48*Math.sin(g):(i+.5)/n;a.push([x+u*w,400-t+dip(k,u)*t/h,5,W,.7+R()*.3,k==='r'?.95*Math.cos(g):k==='s'?1.3:k==='t'?.8:.9])}}return a};
 const glyph=()=>{const c=document.createElement('canvas');c.width=c.height=400;const g=c.getContext('2d',{willReadFrequently:true});g.font='700 430px Arial,sans-serif';g.textAlign='center';const m=g.measureText('א'),h=m.actualBoundingBoxAscent+m.actualBoundingBoxDescent;g.fillText('א',200,200-h/2+m.actualBoundingBoxAscent);
  const d=g.getImageData(0,0,400,400).data,a=[];for(let y=4;y<400;y+=8)for(let x=4;x<400;x+=8)if(d[(y*400+x)*4+3]>128)a.push([x,y,5.4,R()<.08?B:W,.75+R()*.25]);return a};
-const page=()=>{const a=[];for(let y=0;y<44;y++)for(let x=0;x<33;x++){const X=70+x*8,Y=26+y*8,fold=x+(-y)>25;if(fold)continue;const edge=x===0||y===0||x===32||y===43||x-y===25||(x>25&&y===7)||(x===25&&y<8);
- const line=x>4&&x<28&&((y===12&&x<20)||(y>15&&y<33&&y%4===0&&x<(y===32?17:28)));const seal=Math.hypot(x-24,y-37)<3.2,sign=y===38&&x>4&&x<16;if(edge||line||seal||sign)a.push([X,Y,seal?6.4:5.2,seal?B:W,edge?.6:.95])}return a};
+// One form on the left; its three blue answers turn up in the set of documents on the right.
+const page=()=>{const a=[],L=(x,y,X,Y,s=3.4,c=W,o=.9,gap=5)=>{const n=Math.max(1,Math.round(Math.hypot(X-x,Y-y)/gap));for(let i=0;i<=n;i++)a.push([x+(X-x)*i/n,y+(Y-y)*i/n,s,c,o])};
+ const rect=(x,y,w,h,o)=>{L(x,y,x+w,y,3.4,W,o);L(x+w,y+5,x+w,y+h,3.4,W,o);L(x+w-5,y+h,x,y+h,3.4,W,o);L(x,y+h-5,x,y+5,3.4,W,o)};
+ rect(4,214,126,178,.9);[232,284,336].forEach((y,i)=>{L(20,y,56,y,3.4,W,.6);rect(20,y+11,94,24,.5);L(30,y+23,[82,66,98][i],y+23,7,B,1,8)});
+ L(141,303,165,303,4.5,B,1,8);
+ for(const[x,y,o]of[[228,58,.45],[202,94,.65]]){L(x,y,x+142,y,3.4,W,o);L(x+146,y+4,x+170,y+28,3.4,W,o);L(x+170,y+33,x+170,y+262,3.4,W,o);L(x,y+5,x,y+31,3.4,W,o);L(x+149,y+262,x+165,y+262,3.4,W,o);L(x+16,y+18,x+88,y+18,3.4,W,o)}
+ L(176,130,318,130);L(322,134,346,158);L(346,163,346,392);L(341,392,176,392);L(176,387,176,135);L(318,135,318,158);L(323,158,341,158);
+ L(194,154,262,154,5.4,W,1,7);
+ [[326],[326,224,276],[290],[326],[326,194,230],[306],[326,254,326],[326],[250]].forEach(([end,p,q],i)=>{const y=184+i*22;if(!p)return L(194,y,end,y,3.4,W,.6);if(p>194)L(194,y,p-8,y,3.4,W,.6);L(p,y,q,y,7,B,1,8);if(q<end)L(q+9,y,end,y,3.4,W,.6)});
+ return a};
 const chart=()=>{const a=[];for(let c=0;c<15;c++){const h=Math.round(3+33*Math.exp(-Math.pow((c-7)/3.6,2))),odd=c===10,top=odd?h+9:h;for(let y=0;y<top;y++)for(let x=0;x<2;x++)a.push([17+c*26+x*9-4,386-y*9,odd?6.6:5.6,odd?B:W,odd?1:.35+.5*y/h])}return a};
 const seats=()=>{const a=[];
  for(let y=0;y<7;y++)for(let x=0;x<19;x++){const u=(x-9)/9;if(y<6-3*u*u+.01)a.push([200+(x-9)*8,8+y*8,5.4,W,.95])}
  for(let r=0;r<12;r++){const q=128+r*21,n=Math.floor(q*1.8/14);for(let i=0;i<n;i++){const t=Math.PI/2+(i-(n-1)/2)*(1.8/n),x=200+q*Math.cos(t),y=q*Math.sin(t)+20;if(x>6&&x<394&&y<396){const m=Math.floor(n/2),hit=r===6&&(i===m+2||i===m+3),near=r>4&&r<8&&i>m-1&&i<m+6;a.push([x,y,hit?13:7,hit?B:G,hit?1:near?.32:.62])}}}return a};
 const dust=()=>[R()*400,R()*400,1.6,G,.0];
-const first=pad(city(),dust),shapes=[first,pad(page(),dust),pad(chart(),dust),pad(glyph(),dust),pad(seats(),dust),first.map(p=>p[4]?[p[0],p[1],5,R()<.1?B:W,.8+R()*.2]:p)];
+const first=pad(city(),dust),shapes=[first,pad(page(),dust),pad(chart(),dust),pad(glyph(),dust),pad(seats(),dust),first.map(p=>p[4]?[p[0],p[1],5.4,R()<.1?B:W,.8+R()*.2,p[5]]:p)];
 const order=first.map(()=>R()),swing=first.map(()=>R()-.5),wake=first.map(()=>R());
 let w=0,h=0,box,cur=-1,raf=0,man=null,mraf=0;
 const want=()=>{const r=root.getBoundingClientRect();return Math.max(0,Math.min(S-1,-r.top/((r.height-innerHeight)/(S-1))||0))};
 const size=()=>{const d=Math.min(devicePixelRatio||1,2);w=cv.clientWidth;h=cv.clientHeight;if(!w)return;cv.width=w*d;cv.height=h*d;cx.setTransform(d,0,0,d,0,0);
  const wide=w>760,s=wide?Math.min(w*.44,h*.74,560):Math.min(w-32,h*.44);box=wide?[w*.94-s-Math.max(0,(w-1240)/2),h*.92-s,s/400]:[(w-s)/2,h-s-14,s/400];paint()};
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-const paint=()=>{if(!w)return;cx.clearRect(0,0,w,h);const i=man?-1:Math.min(S-2,Math.floor(cur)),f=man?man.t:cur-i,A=shapes[man?man.a:i],Z=shapes[man?man.b:i+1],k=box[2];
+const paint=()=>{if(!w)return;cx.clearRect(0,0,w,h);const i=man?-1:Math.min(S-2,Math.floor(cur)),f=man?man.t:cur-i,A=shapes[man?man.a:i],Z=shapes[man?man.b:i+1],k=box[2],isCity=n=>n===0||n===S-1?1:0,v=man?isCity(man.a)*(1-Math.min(1,man.t*1.8))+isCity(man.b)*Math.max(0,man.t*1.8-.8):Math.max(0,Math.min(1,Math.max(1.3-cur*2.6,(cur-S+1.5)*2.6)));if(v>0)town(Math.min(1,v));
  for(let n=0;n<N;n++){let t=Math.max(0,Math.min(1,(f-.2-order[n]*.22)/.42));t=still.matches?+(f>.5):ease(t);const a=A[n],z=Z[n],b=Math.sin(t*Math.PI)*swing[n]*150;
-  let o=a[4]+(z[4]-a[4])*t;if(i===0&&t<1){const on=Math.max(.36,Math.min(1,(.44+f*5-wake[n])*4));o*=on+(1-on)*t}
-  if(o<.02)continue;const c=t<.5?a[3]:z[3],s=(a[2]+(z[2]-a[2])*t)*k;cx.fillStyle=`rgba(${c[0]},${c[1]},${c[2]},${o})`;cx.fillRect(box[0]+(a[0]+(z[0]-a[0])*t+b)*k-s/2,box[1]+(a[1]+(z[1]-a[1])*t-Math.abs(b)*.5)*k-s/2,s,s)}
+  let o=a[4]+(z[4]-a[4])*t;if(i===0&&t<1){const on=Math.max(.13,Math.min(1,(.44+f*5-wake[n])*4));o*=on+(1-on)*t}
+  if(o<.02)continue;const c=t<.5?a[3]:z[3],s=(a[2]+(z[2]-a[2])*t)*k,sw=s*((a[5]||1)+((z[5]||1)-(a[5]||1))*t);cx.fillStyle=`rgba(${c[0]},${c[1]},${c[2]},${o})`;cx.fillRect(box[0]+(a[0]+(z[0]-a[0])*t+b)*k-sw/2,box[1]+(a[1]+(z[1]-a[1])*t-Math.abs(b)*.5)*k-s/2,sw,s)}
  txt.forEach((e,n)=>{const o=man?0:still.matches?+(Math.round(cur)===n):Math.max(0,Math.min(1,1.9-Math.abs(cur-n)*4.6));e.style.opacity=o;e.style.visibility=o?'visible':'hidden';e.style.transform=still.matches?'':n?`translateY(${(n-cur)*90}px) scale(${1-Math.min(.12,Math.abs(n-cur)*.3)})`:`translateY(${-cur*70}px)`})};
 const tick=()=>{raf=0;const t=want();if(man)return;cur=still.matches||cur<0||Math.abs(t-cur)<.002?t:cur+(t-cur)*.22;paint();if(cur!==t)raf=requestAnimationFrame(tick)};
 // Used by the desk: turn the lights into shape n, or null to hand back to the scroll position
@@ -35,5 +57,7 @@ self.lightShape=n=>{const from=man?man.b:Math.round(cur),to=n===null?Math.round(
  const run=now=>{const p=Math.max(0,Math.min(1,(now-t0)/d));man={a:from,b:to,t:p};if(p===1&&n===null)man=null;paint();if(p<1)mraf=requestAnimationFrame(run);else if(!man)go()};run(t0)};
 const go=()=>{if(!raf)raf=requestAnimationFrame(tick)};
 root.classList.add('on');cur=want();
+// Now and then somebody switches a light on or off.
+setInterval(()=>{if(man||still.matches||document.hidden||!cv.clientWidth||cur>.2)return;for(let i=0;i<4;i++)wake[Math.floor(R()*N)]=R();go()},900);
 const ro=new ResizeObserver(size);ro.observe(cv);addEventListener('scroll',go,{passive:true});still.addEventListener?.('change',go);
 }

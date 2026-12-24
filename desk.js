@@ -3,7 +3,7 @@
 const desk=document.getElementById('desk'),see=document.getElementById('see'),order=[...document.querySelectorAll('template[data-shape]')].map(t=>t.id.slice(2)).filter(i=>i!=='desk');
 const clock=document.querySelector('nav time');if(clock){const t=()=>clock.textContent=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});t();setInterval(t,15000)}
 let w=null,y0=0;
-const shut=focus=>{if(!w)return;w.remove();w=null;self.lightShape?.(null);if(focus)see.focus({preventScroll:true})};
+const shut=focus=>{if(!w)return;w.remove();w=null;self.lightShape?.(null);if(focus)setTimeout(()=>see.focus({preventScroll:true}),950)};
 const show=id=>{const t=document.getElementById('t-'+id),pane=w.querySelector('.pane'),fresh=document.createElement('div');fresh.className='pane';fresh.append(t.content.cloneNode(true));
  w.setAttribute('aria-label',t.dataset.title);w.querySelector('.tb span').textContent=id==='desk'?t.dataset.title:'';w.querySelector('.bk').hidden=id==='desk';
  if(id!=='desk'){const n=order[(order.indexOf(id)+1)%order.length],b=document.createElement('button');b.className='nx';b.innerHTML='<span>Next</span><b></b>';b.lastChild.textContent=document.getElementById('t-'+n).dataset.title+' →';b.onclick=()=>show(n);fresh.append(b)}
@@ -19,4 +19,8 @@ addEventListener('scroll',()=>{if(w&&Math.abs(scrollY-y0)>140)shut()},{passive:t
 addEventListener('hashchange',()=>shut());
 const boot=document.getElementById('boot');try{if(sessionStorage.getItem('booted'))boot.remove();sessionStorage.setItem('booted','1')}catch{}
 boot.onclick=()=>boot.remove();
+// About, Stack and Contact close too; their menu links bring them back.
+document.querySelectorAll('.stackw .win').forEach(w=>{const link=document.querySelector(`nav a[href$="#${w.id}"]`),d=document.documentElement;
+ link.addEventListener('click',()=>w.hidden=false);
+ w.querySelector('.x').onclick=()=>{const y=scrollY,h=d.scrollHeight,top=w.parentElement.getBoundingClientRect().top+y-30;w.hidden=true;scrollTo(0,Math.min(y,Math.max(top,y-(h-d.scrollHeight))));link.focus({preventScroll:true})}});
 }
