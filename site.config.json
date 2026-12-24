@@ -8,6 +8,11 @@
  },
  "contact": [
   {
+   "label": "Email",
+   "text": "adam@kohler.net",
+   "href": "mailto:adam@kohler.net"
+  },
+  {
    "label": "GitHub",
    "text": "@aokohler",
    "href": "https://github.com/aokohler"
