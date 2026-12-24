@@ -62,16 +62,18 @@ const scales=()=>{const a=[],L=(x,y,X,Y,s=3.8,c=W,o=.9,gap=5.5)=>{const n=Math.m
 const WORD=['#..#','#..#','####','#..#','#..#','','####','#...','###.','#...','####','','#...','#...','#...','#...','####','','#...','#...','#...','#...','####','','####','#..#','#..#','#..#','####'];
 const dust=()=>[R()*400,R()*400,1.6,G,.0];
 const first=pad(city(),dust),shapes=[first,pad(page(),dust),pad(chart(),dust),pad(glyph(),dust),pad(seats(),dust),pad(knot(),dust),pad(scales(),dust),first.map(p=>{if(!p[4])return p;const c=p[6],on=c&&WORD[c[1]-2]?.[c[0]-1]==='#';return[p[0],p[1],on?6.4:5,on?B:W,on?1:c?.1:.16+R()*.45,p[5]]})];
-const order=first.map(()=>R()),swing=first.map(()=>R()-.5),wake=first.map(()=>R());
+const order=first.map(()=>R()),swing=first.map(()=>R()-.5),wake=first.map(()=>R()),fly=first.map(()=>[R()-.5,R(),R()*2-1]);
+// 0 to 1: how far the squares scatter across the whole screen on their way (the button on the first screen turns it up)
+self.scatter=0;
 let w=0,h=0,box,cur=-1,raf=0;
 const want=()=>{const r=root.getBoundingClientRect();return Math.max(0,Math.min(S-1,-r.top/((r.height-innerHeight)/(S-1))||0))};
 const size=()=>{const d=Math.min(devicePixelRatio||1,2);w=cv.clientWidth;h=cv.clientHeight;if(!w)return;cv.width=w*d;cv.height=h*d;cx.setTransform(d,0,0,d,0,0);
  const wide=w>760,s=wide?Math.min(w*.44,h*.74,560):Math.min(w-32,h*.44);box=wide?[w*.94-s-Math.max(0,(w-1240)/2),h*.92-s,s/400]:[(w-s)/2,h-s-14,s/400];paint()};
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 const paint=()=>{if(!w)return;cx.clearRect(0,0,w,h);const i=Math.min(S-2,Math.floor(cur)),f=cur-i,A=shapes[i],Z=shapes[i+1],k=box[2],v=Math.max(0,Math.min(1,Math.max(1.3-cur*2.6,(cur-S+1.5)*2.6)));if(v>0)town(Math.min(1,v));
- for(let n=0;n<N;n++){let t=Math.max(0,Math.min(1,(f-.2-order[n]*.22)/.42));t=still.matches?+(f>.5):ease(t);const a=A[n],z=Z[n],b=Math.sin(t*Math.PI)*swing[n]*150;
-  let o=a[4]+(z[4]-a[4])*t;if(i===0&&t<1){const on=Math.max(.13,Math.min(1,(.44+f*5-wake[n])*4));o*=on+(1-on)*t}
-  if(o<.02)continue;const c=t<.5?a[3]:z[3],s=(a[2]+(z[2]-a[2])*t)*k,sw=s*((a[5]||1)+((z[5]||1)-(a[5]||1))*t);cx.fillStyle=`rgba(${c[0]},${c[1]},${c[2]},${o})`;cx.fillRect(box[0]+(a[0]+(z[0]-a[0])*t+b)*k-sw/2,box[1]+(a[1]+(z[1]-a[1])*t-Math.abs(b)*.5)*k-s/2,sw,s)}
+ for(let n=0;n<N;n++){let t=Math.max(0,Math.min(1,(f-.2-order[n]*.22)/.42));t=still.matches?+(f>.5):ease(t);const a=A[n],z=Z[n],m=Math.sin(t*Math.PI),b=m*swing[n]*150,e=self.scatter*m,F=fly[n],X=e*(F[0]*w*1.05+Math.sin(t*5+F[2]*6)*34),Y=e*((.5-F[1])*h*.8-h*.2+Math.cos(t*5+F[2]*6)*34);
+  let o=a[4]+(z[4]-a[4])*t;if(e&&o>.02)o+=(1-o)*e*.75;if(i===0&&t<1){const on=Math.max(.13,Math.min(1,(.44+f*5-wake[n])*4));o*=on+(1-on)*t}
+  if(o<.02)continue;const c=t<.5?a[3]:z[3],s=(a[2]+(z[2]-a[2])*t)*k*(1+e*(.35+F[1]*.9)),sw=s*((a[5]||1)+((z[5]||1)-(a[5]||1))*t);cx.fillStyle=`rgba(${c[0]},${c[1]},${c[2]},${o})`;cx.fillRect(box[0]+(a[0]+(z[0]-a[0])*t+b)*k-sw/2+X,box[1]+(a[1]+(z[1]-a[1])*t-Math.abs(b)*.5)*k-s/2+Y,sw,s)}
  txt.forEach((e,n)=>{const o=still.matches?+(Math.round(cur)===n):Math.max(0,Math.min(1,1.9-Math.abs(cur-n)*4.6));e.style.opacity=o;e.style.visibility=o?'visible':'hidden';e.style.transform=still.matches?'':n?`translateY(${(n-cur)*90}px) scale(${1-Math.min(.12,Math.abs(n-cur)*.3)})`:`translateY(${-cur*70}px)`})};
 const tick=()=>{raf=0;const t=want();cur=still.matches||cur<0||Math.abs(t-cur)<.002?t:cur+(t-cur)*.22;paint();if(cur!==t)raf=requestAnimationFrame(tick)};
 const go=()=>{if(!raf)raf=requestAnimationFrame(tick)};
