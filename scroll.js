@@ -19,17 +19,20 @@ const seats=()=>{const a=[];
 const dust=()=>[R()*400,R()*400,1.6,G,.0];
 const first=pad(city(),dust),shapes=[first,pad(page(),dust),pad(chart(),dust),pad(glyph(),dust),pad(seats(),dust),first.map(p=>p[4]?[p[0],p[1],5,R()<.1?B:W,.8+R()*.2]:p)];
 const order=first.map(()=>R()),swing=first.map(()=>R()-.5),wake=first.map(()=>R());
-let w=0,h=0,box,cur=-1,raf=0;
+let w=0,h=0,box,cur=-1,raf=0,man=null,mraf=0;
 const want=()=>{const r=root.getBoundingClientRect();return Math.max(0,Math.min(S-1,-r.top/((r.height-innerHeight)/(S-1))||0))};
 const size=()=>{const d=Math.min(devicePixelRatio||1,2);w=cv.clientWidth;h=cv.clientHeight;if(!w)return;cv.width=w*d;cv.height=h*d;cx.setTransform(d,0,0,d,0,0);
  const wide=w>760,s=wide?Math.min(w*.44,h*.74,560):Math.min(w-32,h*.44);box=wide?[w*.94-s-Math.max(0,(w-1240)/2),h*.92-s,s/400]:[(w-s)/2,h-s-14,s/400];paint()};
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-const paint=()=>{if(!w)return;cx.clearRect(0,0,w,h);const i=Math.min(S-2,Math.floor(cur)),f=cur-i,A=shapes[i],Z=shapes[i+1],k=box[2];
+const paint=()=>{if(!w)return;cx.clearRect(0,0,w,h);const i=man?-1:Math.min(S-2,Math.floor(cur)),f=man?man.t:cur-i,A=shapes[man?man.a:i],Z=shapes[man?man.b:i+1],k=box[2];
  for(let n=0;n<N;n++){let t=Math.max(0,Math.min(1,(f-.2-order[n]*.22)/.42));t=still.matches?+(f>.5):ease(t);const a=A[n],z=Z[n],b=Math.sin(t*Math.PI)*swing[n]*150;
   let o=a[4]+(z[4]-a[4])*t;if(i===0&&t<1){const on=Math.max(.36,Math.min(1,(.44+f*5-wake[n])*4));o*=on+(1-on)*t}
   if(o<.02)continue;const c=t<.5?a[3]:z[3],s=(a[2]+(z[2]-a[2])*t)*k;cx.fillStyle=`rgba(${c[0]},${c[1]},${c[2]},${o})`;cx.fillRect(box[0]+(a[0]+(z[0]-a[0])*t+b)*k-s/2,box[1]+(a[1]+(z[1]-a[1])*t-Math.abs(b)*.5)*k-s/2,s,s)}
- txt.forEach((e,n)=>{const o=still.matches?+(Math.round(cur)===n):Math.max(0,Math.min(1,1.9-Math.abs(cur-n)*4.6));e.style.opacity=o;e.style.visibility=o?'visible':'hidden';e.style.transform=still.matches?'':n?`translateY(${(n-cur)*90}px) scale(${1-Math.min(.12,Math.abs(n-cur)*.3)})`:`translateY(${-cur*70}px)`})};
-const tick=()=>{raf=0;const t=want();cur=still.matches||cur<0||Math.abs(t-cur)<.002?t:cur+(t-cur)*.22;paint();if(cur!==t)raf=requestAnimationFrame(tick)};
+ txt.forEach((e,n)=>{const o=man?0:still.matches?+(Math.round(cur)===n):Math.max(0,Math.min(1,1.9-Math.abs(cur-n)*4.6));e.style.opacity=o;e.style.visibility=o?'visible':'hidden';e.style.transform=still.matches?'':n?`translateY(${(n-cur)*90}px) scale(${1-Math.min(.12,Math.abs(n-cur)*.3)})`:`translateY(${-cur*70}px)`})};
+const tick=()=>{raf=0;const t=want();if(man)return;cur=still.matches||cur<0||Math.abs(t-cur)<.002?t:cur+(t-cur)*.22;paint();if(cur!==t)raf=requestAnimationFrame(tick)};
+// Used by the desk: turn the lights into shape n, or null to hand back to the scroll position
+self.lightShape=n=>{const from=man?man.b:Math.round(cur),to=n===null?Math.round(cur):n;cancelAnimationFrame(mraf);const t0=performance.now(),d=still.matches?1:900;
+ const run=now=>{const p=Math.max(0,Math.min(1,(now-t0)/d));man={a:from,b:to,t:p};if(p===1&&n===null)man=null;paint();if(p<1)mraf=requestAnimationFrame(run);else if(!man)go()};run(t0)};
 const go=()=>{if(!raf)raf=requestAnimationFrame(tick)};
 root.classList.add('on');cur=want();
 const ro=new ResizeObserver(size);ro.observe(cv);addEventListener('scroll',go,{passive:true});still.addEventListener?.('change',go);
