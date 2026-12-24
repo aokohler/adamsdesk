@@ -1,0 +1,16 @@
+{
+ "name": "Adam’s Desk",
+ "url": "https://aokohler.github.io/adamsdesk",
+ "umami": {
+  "script": "https://cloud.umami.is/script.js",
+  "websiteId": "",
+  "publicStatsUrl": ""
+ },
+ "contact": [
+  {
+   "label": "GitHub",
+   "text": "@aokohler",
+   "href": "https://github.com/aokohler"
+  }
+ ]
+}

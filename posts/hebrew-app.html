@@ -1,0 +1,47 @@
+<!--{"title":"Building a Hebrew app, and learning to use it","date":"2026-12-24","tags":["hebrew","habits","apps"],"summary":"What 26 versions taught me about features, habits and starting small."}-->
+<p>I live in Tel Aviv and I’m learning Hebrew. I take lessons, but between them I wasn’t practising enough. I wanted something on my phone that made it easy to do a little every day.</p>
+<p>So I built an app with Claude. It’s now on version 26. The most useful thing I learned is that building it and using it are two separate jobs.</p>
+
+<h2>What I built</h2>
+<p>It began as a way to look up verbs from my lock screen. Because each new feature only took a description, the list grew quickly:</p>
+<ul><li>Flashcards from my lesson notes</li><li>Drills for 136 verbs, and a dictionary lookup</li><li>Homework sets and listening practice</li><li>Streaks, sounds and up to three reminders a day</li><li>A Hebrew keyboard, because the iPhone one kept causing problems</li></ul>
+<p>All of it worked. I still wasn’t opening it enough.</p>
+
+<h2>What the research says about habits</h2>
+<p>I asked Claude to look into what gets people to come back to something. Two findings changed how I think about it.</p>
+<p><strong>Coming back matters more than never missing.</strong> A <a href="https://doi.org/10.1038/s41586-021-04128-4">study of about 61,000 gym members</a> tested dozens of ways to encourage people to exercise. The most effective was a very small reward for returning after a missed workout.</p>
+<p><strong>Habits take longer than a week.</strong> Typical estimates are around two months, and it varies a lot from person to person. I had been judging myself after seven days.</p>
+
+<h2>Check what you’re learning from</h2>
+<p>My word list came from scanned lesson notes, and the scan had introduced mistakes. Of 1,204 entries, 588 needed correcting. Some only needed tidying, but others had the wrong meaning. The Hebrew for “they wrote” was listed as “an”.</p>
+<figure class="fix"><canvas id="grid" role="img" aria-label="1,204 squares, one per word. 588 are blue and turn white as they are corrected."></canvas><figcaption>Each square is one word. <b id="left">588</b> still to correct. Keep scrolling.</figcaption></figure>
+<p>AI can work through a list like that quickly, which is a good reason to ask it to check the basics before adding anything new. Here are three words from the corrected list.</p>
+
+<div class="demo"><h3>Try three words</h3><div class="word" id="word" lang="he" dir="rtl"></div><div id="opts"></div><p class="say" id="qsay" aria-live="polite"></p><button class="main" id="next" hidden>Next word</button></div>
+
+<h2>Removing things helped most</h2>
+<p>The home screen had filled up with menus, decks and options. Each one was a small decision to make before I could start.</p>
+<p>Now the app opens with one question I can answer straight away, and one button for a two-minute session. The reminders stop for the day as soon as I’ve done a round.</p>
+
+<h2>What I’d do differently</h2>
+<ul><li><strong>Start with the smallest useful version</strong> and use it for a week before adding to it.</li><li><strong>Check the content first.</strong> Good features can’t fix a wrong word list.</li><li><strong>Ask what is stopping you.</strong> A broken keyboard was. A missing sound effect wasn’t.</li></ul>
+<p>It’s too early to say whether the habit will stick. I’ll write an update in a couple of months.</p>
+<script>{
+const $=i=>document.getElementById(i);
+const Q=[['כביש','road',['kitchen','road','cousin']],['חזר','returned',['returned','opened','forgot']],['כתבו','they wrote',['they ate','he spoke','they wrote']]];
+let s={q:0,a:null,ok:0};
+const draw=()=>{const q=Q[s.q],done=s.a!==null,last=s.q===Q.length-1;$('word').textContent=q[0];
+ $('opts').replaceChildren(...q[2].map(o=>{const b=document.createElement('button');b.textContent=o;b.disabled=done;if(done&&o===q[1])b.className='yes';b.onclick=()=>{s.a=o;if(o===q[1])s.ok++;draw()};return b}));
+ $('qsay').textContent=done?(s.a===q[1]?'Correct.':`It means “${q[1]}”.`)+(last?` You got ${s.ok} of 3.`:''):'';
+ $('next').hidden=!done;$('next').textContent=last?'Start again':'Next word'};
+$('next').onclick=()=>{if(s.q===Q.length-1)s={q:0,a:null,ok:0};else{s.q++;s.a=null}draw()};
+const hot=window.claude?.hot,start=d=>{if(d&&'q' in d)s={...s,...d};draw()};
+hot?.snapshot?.(()=>s);hot?.ready?hot.ready(start):start(hot?.data);
+}</script>
+<script>{
+const c=document.getElementById('grid'),g=c.getContext('2d'),out=document.getElementById('left'),T=1204;let z=11;const r=()=>(z=(z*16807)%2147483647)/2147483647;
+const o=[...Array(T).keys()];for(let i=T-1;i;i--){const j=Math.floor(r()*(i+1));[o[i],o[j]]=[o[j],o[i]]}const rank=Array(T).fill(-1);o.slice(0,588).forEach((x,i)=>rank[x]=i);
+const draw=()=>{const w=c.clientWidth;if(!w)return;const d=Math.min(devicePixelRatio||1,2),b=c.getBoundingClientRect();if(c.width!==Math.round(w*d)){c.width=Math.round(w*d);c.height=Math.round(w*28/43*d)}
+ const p=Math.max(0,Math.min(1,(innerHeight*.72-b.top)/(innerHeight*.62))),done=Math.round(p*588),s=c.width/43;g.clearRect(0,0,c.width,c.height);
+ for(let i=0;i<T;i++){const bad=rank[i]>=done,k=bad?.74:.46;g.fillStyle=bad?'#8fb0ff':rank[i]<0?'#4a4a4a':'#f6f4f0';g.fillRect((i%43+.5-k/2)*s,(Math.floor(i/43)+.5-k/2)*s,s*k,s*k)}out.textContent=588-done};
+addEventListener('scroll',draw,{passive:true});const ro=new ResizeObserver(draw);ro.observe(c)}</script>
