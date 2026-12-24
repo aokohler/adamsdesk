@@ -38,8 +38,8 @@ nav .me{white-space:nowrap}
 .on .step{position:absolute;inset:0 0 auto;padding-block:68px 0;will-change:transform,opacity}
 @media(min-width:761px){.on .step{top:50%;padding-block:0;margin-top:-190px}.step>*{max-width:46%}.see{margin-top:32px}.lead{font-size:19px}.step .in{padding:28px 28px 30px}}
 /* stacked windows */
-.stackw{max-width:900px;margin:auto;padding:40px 12px max(60px,calc(100vh - 420px));overflow-anchor:none}
-.stackw .win{position:sticky;padding-bottom:6px}.stackw .win:not([hidden])~.win{margin-top:46vh}#stack{scroll-margin-top:44px}.stackw .win:nth-of-type(1){top:70px}.stackw .win:nth-of-type(2){top:114px}
+.stackw{max-width:900px;margin:auto;padding:40px 12px var(--end,60px);overflow-anchor:none}
+.stackw .win{position:sticky;padding-bottom:6px}.stackw .win:not([hidden])~.win{margin-top:calc(46vh + var(--fold,0px))}#about{overflow:clip}#stack{scroll-margin-top:53px}.stackw .win:nth-of-type(1){top:70px}.stackw .win:nth-of-type(2){top:123px}
 .tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px 22px;margin:18px 0 0}.tools dt{font-weight:560}.tools dd{margin:0;color:var(--soft);font-size:14.5px;line-height:1.45}
 /* the desk */
 .see{display:inline-flex;align-items:center;gap:14px;min-height:54px;padding:0 24px;margin-top:24px;border:0;border-radius:3px;background:var(--ink);color:#000;font-size:17px;font-weight:560;transition:background .2s}.see:hover{background:var(--acc)}.see span,.list i{transition:transform .2s;font-style:normal}.see:hover span,.list li>*:hover i{transform:translateX(5px)}
