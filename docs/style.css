@@ -52,8 +52,7 @@ nav .me{white-space:nowrap}
 #desk .win{position:fixed;width:min(430px,calc(100vw - 28px));z-index:30;animation:open .22s cubic-bezier(.2,.8,.3,1)}
 #desk .tb{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 @keyframes open{from{opacity:0;transform:scale(.92)}}
-#desk h2{font-size:31px}#pad{display:block;width:100%;aspect-ratio:20/15;touch-action:none;cursor:crosshair;margin-top:14px}
-.btn{background:none;border:1px solid var(--line);border-radius:3px;min-height:44px;padding:0 16px;margin-top:14px}
+#desk h2{font-size:31px}
 /* blog pages */
 .shell{max-width:900px;margin:auto;padding:70px 12px 40px}
 .tags{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:14.5px;color:var(--soft)}
