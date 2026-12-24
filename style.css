@@ -22,7 +22,6 @@ nav .me{white-space:nowrap}
 .win{background:var(--win);border:1px solid var(--line);border-radius:3px;box-shadow:0 24px 60px #000}
 .tb{display:flex;align-items:center;gap:12px;height:44px;padding:0 6px 0 16px;border-bottom:1px solid var(--line);font-size:14px;color:var(--soft)}
 .tb span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.x{width:44px;height:43px;background:none;border:0;font-size:22px;font-weight:300;line-height:1;color:var(--soft)}.x:hover{color:var(--ink)}
 .in{padding:20px 18px 22px}.in p{margin:12px 0 0;color:var(--soft)}.in p a{color:var(--ink)}
 /* start-up */
 #boot{position:fixed;inset:0;background:#000;z-index:60;display:grid;place-content:center;justify-items:center;gap:26px;animation:bye .5s 1.5s forwards;font:380 46px/1 var(--serif);letter-spacing:-.02em}
@@ -40,19 +39,8 @@ nav .me{white-space:nowrap}
 /* contact */
 .in .mail{font:400 clamp(25px,7vw,40px)/1.2 var(--serif);letter-spacing:-.015em;margin-top:14px}.mail a{white-space:nowrap}
 .ways{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.ways>*{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 13px;background:none;border:1px solid var(--line);border-radius:3px;text-decoration:none;font-size:14.5px;line-height:1}.ways>*:hover{border-color:var(--acc);color:var(--acc)}.ways svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-/* the desk */
-.see{display:inline-flex;align-items:center;gap:14px;min-height:54px;padding:0 24px;margin-top:24px;border:0;border-radius:3px;background:var(--ink);color:#000;font-size:17px;font-weight:560;transition:background .2s}.see:hover{background:var(--acc)}.see span,.list i{transition:transform .2s;font-style:normal}.see:hover span,.list li>*:hover i{transform:translateX(5px)}
-.hint{margin:12px 0 0;font-size:14px;color:var(--soft)}
-#desk .win{position:fixed;width:min(440px,calc(100vw - 24px));max-height:calc(100vh - 70px);overflow:auto;z-index:30;animation:open .25s cubic-bezier(.2,.8,.3,1)}
-#desk .tb{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;position:sticky;top:0;background:var(--win);z-index:1}
-@keyframes open{from{opacity:0;transform:scale(.94)}}@keyframes swap{from{opacity:0;transform:translateX(14px)}}
-#desk .pane{animation:swap .25s}#desk h2{font-size:31px}#desk .in{padding-bottom:18px}
-.bk{background:none;border:0;padding:0 10px 0 0;min-height:43px;color:var(--ink);font-size:14px}
-.list{list-style:none;margin:0;padding:0}.list li+li{border-top:1px solid var(--line)}
-.list li>*{display:flex;align-items:center;gap:16px;width:100%;min-height:66px;padding:8px 18px;background:none;border:0;text-align:left;text-decoration:none;color:var(--soft);font-size:14.5px;line-height:1.35}.list li>*:hover{background:#171715}
-.list span{flex:1}.list b{display:block;font:400 21px/1.2 var(--serif);color:var(--ink)}.list i{color:var(--acc);font-size:18px}
-.list svg{width:36px;height:36px;flex:none;fill:none;stroke:var(--ink);stroke-width:1.1}.list svg .a{fill:var(--acc);stroke:none}.list svg .f{fill:var(--ink);stroke:none}
-.nx{display:flex;justify-content:space-between;width:100%;min-height:50px;align-items:center;padding:0 18px;background:none;border:0;border-top:1px solid var(--line);color:var(--soft);font-size:15px}.nx b{font-weight:500;color:var(--ink)}.nx:hover{background:#171715}
+/* button to the projects */
+.see{display:inline-flex;align-items:center;gap:14px;min-height:54px;padding:0 24px;margin-top:24px;border-radius:3px;background:var(--ink);color:#000;font-size:17px;font-weight:560;text-decoration:none;transition:background .2s}.see:hover{background:var(--acc)}.see span{transition:transform .2s}.see:hover span{transform:translateY(4px)}
 /* blog pages */
 .shell{max-width:900px;margin:auto;padding:70px 12px 40px}
 .tags{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:14.5px;color:var(--soft)}
