@@ -1,0 +1,51 @@
+<!--{"title":"Football, by the numbers","date":"2026-12-24","tags":["football","statistics","python"],"summary":"How a 200-year-old piece of maths works out how likely a player is to make two fouls. With a version you can try."}-->
+<p>Most football statistics tell you what has already happened. I wanted to know what was likely to happen next, so I built an agent that works it out.</p>
+<p>It covers several sports, but I use it mostly for fouls and tackles in football. They get far less attention than goals, and there are a lot more of them to learn from.</p>
+
+<h2>The idea in one minute</h2>
+<p>Say a player averages 1.5 fouls a match. That doesn’t mean he makes one and a half fouls. Some days it’s none, some days it’s four. What I want to know is how often each of those happens.</p>
+<p>The Poisson model answers that question. It’s named after Siméon Denis Poisson, a French mathematician who published it in the 1830s. You give it one number, the average, and it gives you the chance of seeing none, one, two, three and so on.</p>
+<p>For the player who averages 1.5, it says he’ll make at least two fouls about 44% of the time. That’s less than half, even though his average is well above one.</p>
+
+<h2>Try it</h2>
+<p>Move the sliders. The blue bars are the outcomes that count.</p>
+<div class="demo" id="pois"><h3>How likely is it?</h3>
+<label for="favg">Average fouls per 90 minutes <b id="favgv"></b></label><input type="range" id="favg" min="0.2" max="4" step="0.1" value="1.5">
+<label for="fmin">Minutes he plays <b id="fminv"></b></label><input type="range" id="fmin" min="10" max="90" step="5" value="90">
+<div class="picks" role="group" aria-label="At least this many fouls"><button data-n="1">1 or more</button><button data-n="2">2 or more</button><button data-n="3">3 or more</button></div>
+<div class="bars" id="fbars" aria-hidden="true"></div>
+<p class="say" id="fsay" aria-live="polite"></p></div>
+<p>Try taking the minutes down to 60. The average hasn’t changed, but the chance of two fouls drops from 44% to 26%. A substitute and a starter with the same average are very different players.</p>
+
+<h2>The maths, if you want it</h2>
+<p>This is the whole model in Python:</p>
+<pre><code>from math import exp, factorial
+
+def chance_of(k, average):
+    return average**k * exp(-average) / factorial(k)
+
+def at_least(n, average):
+    return 1 - sum(chance_of(k, average) for k in range(n))
+
+average = 1.5 * 90 / 90   # fouls per 90, times minutes played
+print(at_least(2, average))   # 0.442</code></pre>
+
+<h2>What I wanted from the agent</h2>
+<p>The formula is the easy part. The work is in getting a good average to put into it, for the right player, in the right match. I set a few rules:</p>
+<ul><li><strong>Any league.</strong> Not just the Premier League.</li><li><strong>Search by match.</strong> I pick a game and it looks at the players in it.</li><li><strong>No waiting for the line-ups.</strong> It has to be useful before the teams are announced.</li><li><strong>Free data only.</strong> No paid feeds.</li></ul>
+<p>It can also compare its answer with the published odds. Odds are a probability written another way: 2.50 is one divided by 2.50, or 40%, before the bookmaker’s margin.</p>
+
+<h2>What the model misses</h2>
+<p>Poisson assumes that every foul is independent and that the rate stays the same all match. Football doesn’t work like that.</p>
+<ul><li>A player on a yellow card has a good reason to be careful.</li><li>Some referees blow for everything. Others don’t.</li><li>A full back facing a quick winger will have a busier night than usual.</li><li>An average from five matches is mostly luck.</li></ul>
+<p>So I treat the number as a starting point. The only real test is to write the prediction down before the match, then check it afterwards, over a lot of matches.</p>
+<script>{
+const $=i=>document.getElementById(i),fact=[1,1,2,6,24,120,720];let n=2;
+$('fbars').innerHTML=[0,1,2,3,4,5,6].map(k=>`<div><i></i><span>${k===6?'6+':k}</span></div>`).join('');
+const bars=[...$('fbars').children],picks=[...document.querySelectorAll('#pois .picks button')];
+const draw=()=>{const a=+$('favg').value,m=+$('fmin').value,l=a*m/90,p=[0,1,2,3,4,5].map(k=>Math.pow(l,k)*Math.exp(-l)/fact[k]);p.push(Math.max(0,1-p.reduce((x,y)=>x+y,0)));
+ $('favgv').textContent=a.toFixed(1);$('fminv').textContent=m;const top=Math.max(...p);
+ bars.forEach((b,k)=>{b.className=k>=n?'on':'';b.firstChild.style.height=Math.max(3,p[k]/top*120)+'px'});picks.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n));
+ const c=p.slice(n).reduce((x,y)=>x+y,0)*100,t=c<1?'less than 1':c>99?'more than 99':Math.round(c);$('fsay').textContent=`He makes ${n} or more fouls in ${t}% of matches like this.`};
+picks.forEach(b=>b.onclick=()=>{n=+b.dataset.n;draw()});for(const i of['favg','fmin'])$(i).addEventListener('input',draw);draw();
+}</script>

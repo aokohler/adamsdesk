@@ -21,7 +21,7 @@ const town=v=>{const k=box[2],tall=w>760?22:64,L=-box[0]/k,E=(w-box[0])/k;cx.sav
   else if(!s){cx.rect(x+6,T-7,11,7)}cx.stroke()}
  cx.beginPath();cx.moveTo(L,400);cx.lineTo(E,400);cx.stroke();cx.fillStyle='#8fb0ff';cx.fillRect(114.5,15.5,5,5);cx.restore()};
 const city=()=>{const a=[];
- for(const[x,w,h,k]of H){const n=Math.floor(w/9);for(let t=10;t<h-7;t+=10)for(let i=0;i<n;i++){const g=(i-(n-1)/2)*.46,u=k==='r'?.5+.48*Math.sin(g):(i+.5)/n;a.push([x+u*w,400-t+dip(k,u)*t/h,5,W,.7+R()*.3,k==='r'?.95*Math.cos(g):k==='s'?1.3:k==='t'?.8:.9])}}return a};
+ for(const[x,w,h,k]of H){const n=Math.floor(w/9);for(let t=10;t<h-7;t+=10)for(let i=0;i<n;i++){const g=(i-(n-1)/2)*.46,u=k==='r'?.5+.48*Math.sin(g):(i+.5)/n;a.push([x+u*w,400-t+dip(k,u)*t/h,5,W,.7+R()*.3,k==='r'?.95*Math.cos(g):k==='s'?1.3:k==='t'?.8:.9,k==='r'?[i,Math.floor((h-8-t)/10)]:0])}}return a};
 const glyph=()=>{const c=document.createElement('canvas');c.width=c.height=400;const g=c.getContext('2d',{willReadFrequently:true});g.font='700 430px Arial,sans-serif';g.textAlign='center';const m=g.measureText('א'),h=m.actualBoundingBoxAscent+m.actualBoundingBoxDescent;g.fillText('א',200,200-h/2+m.actualBoundingBoxAscent);
  const d=g.getImageData(0,0,400,400).data,a=[];for(let y=4;y<400;y+=8)for(let x=4;x<400;x+=8)if(d[(y*400+x)*4+3]>128)a.push([x,y,5.4,R()<.08?B:W,.75+R()*.25]);return a};
 // One form on the left; its three blue answers turn up in the set of documents on the right.
@@ -48,8 +48,20 @@ const chart=()=>{let a=[];const at=(u,v)=>{const s=1/(1+.55*v);return[200+(u-.5)
 const seats=()=>{const a=[];
  for(let y=0;y<7;y++)for(let x=0;x<19;x++){const u=(x-9)/9;if(y<6-3*u*u+.01)a.push([200+(x-9)*8,8+y*8,5.4,W,.95])}
  for(let r=0;r<12;r++){const q=128+r*21,n=Math.floor(q*1.8/14);for(let i=0;i<n;i++){const t=Math.PI/2+(i-(n-1)/2)*(1.8/n),x=200+q*Math.cos(t),y=q*Math.sin(t)+20;if(x>6&&x<394&&y<396){const m=Math.floor(n/2),hit=r===6&&(i===m+2||i===m+3),near=r>4&&r<8&&i>m-1&&i<m+6;a.push([x,y,hit?13:7,hit?B:G,hit?1:near?.32:.62])}}}return a};
+// Consulting: a tangle that comes out as one straight line.
+const knot=()=>{const a=[];for(let i=0;i<430;i++){const t=i/430*Math.PI*2,g=Math.min(1,i/60,(429-i)/60);a.push([104+88*Math.sin(3*t+.6)*(.72+.28*Math.cos(5*t)),205+112*Math.sin(4*t)*(.7+.3*Math.sin(2*t+1)),3.6,W,.35+.5*g])}
+ for(let x=196;x<382;x+=9)a.push([x,205,7,B,1]);for(let i=1;i<5;i++)for(const m of[-1,1])a.push([379-i*8,205+m*i*8,7,B,1]);return a};
+// About: a law book on one side of the scales, code on the other.
+const scales=()=>{const a=[],L=(x,y,X,Y,s=3.8,c=W,o=.9,gap=5.5)=>{const n=Math.max(1,Math.round(Math.hypot(X-x,Y-y)/gap));for(let i=0;i<=n;i++)a.push([x+(X-x)*i/n,y+(Y-y)*i/n,s,c,o])};
+ L(200,70,200,372,5);L(136,378,264,378,5);L(152,370,248,370,4);L(74,96,326,96,5);for(let i=0;i<10;i++){const t=i/10*Math.PI*2;a.push([200+9*Math.cos(t),62+9*Math.sin(t),4.5,W,1])}
+ for(const x of[74,326]){L(x,102,x-52,270,3,W,.5,7);L(x,102,x+52,270,3,W,.5,7);for(let i=0;i<=22;i++){const u=i/11-1;a.push([x+u*62,274+20*(1-u*u),4.6,W,1])}L(x-62,272,x+62,272,4,W,.9)}
+ for(const[y,w,o]of[[262,43,.95],[248,37,.7],[234,41,.95]]){L(74-w,y,74+w,y,6,W,o,8);a.push([74-w+9,y,6,B,1])}
+ const D=(x,y,p)=>p.forEach((r,j)=>[...r].forEach((v,i)=>v==='#'&&a.push([x+i*6.4,y+j*6.4,5.6,B,1])));
+ D(283,224,['..#.....#..#..','.#.....#....#.','#......#.....#','.#....#.....#.','..#...#....#..']);return a};
+// The city again, with the round tower's windows spelling HELLO.
+const WORD=['#..#','#..#','####','#..#','#..#','','####','#...','###.','#...','####','','#...','#...','#...','#...','####','','#...','#...','#...','#...','####','','####','#..#','#..#','#..#','####'];
 const dust=()=>[R()*400,R()*400,1.6,G,.0];
-const first=pad(city(),dust),shapes=[first,pad(page(),dust),pad(chart(),dust),pad(glyph(),dust),pad(seats(),dust),first.map(p=>p[4]?[p[0],p[1],5.4,R()<.1?B:W,.8+R()*.2,p[5]]:p)];
+const first=pad(city(),dust),shapes=[first,pad(page(),dust),pad(chart(),dust),pad(glyph(),dust),pad(seats(),dust),pad(knot(),dust),pad(scales(),dust),first.map(p=>{if(!p[4])return p;const c=p[6],on=c&&WORD[c[1]-2]?.[c[0]-1]==='#';return[p[0],p[1],on?6.4:5,on?B:W,on?1:c?.1:.16+R()*.45,p[5]]})];
 const order=first.map(()=>R()),swing=first.map(()=>R()-.5),wake=first.map(()=>R());
 let w=0,h=0,box,cur=-1,raf=0,man=null,mraf=0;
 const want=()=>{const r=root.getBoundingClientRect();return Math.max(0,Math.min(S-1,-r.top/((r.height-innerHeight)/(S-1))||0))};
