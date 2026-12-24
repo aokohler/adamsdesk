@@ -77,3 +77,5 @@ pre{overflow-x:auto;border:1px solid var(--line);border-radius:3px;padding:16px;
 footer{display:flex;justify-content:space-between;gap:24px;padding:16px max(2vw,16px);font-size:13px;color:var(--soft)}
 @media(max-width:640px){.ways{gap:6px}.ways>*{padding:0 10px;font-size:14px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#boot{display:none}}
+@media(max-width:760px){.step h1{font-size:clamp(31px,10vw,39px)}}
+@media(max-width:345px){nav a[href$="#work"]{display:none}}
