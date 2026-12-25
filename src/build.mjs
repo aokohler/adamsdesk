@@ -23,7 +23,7 @@ const AGENT=L=>`<h3>Football, by the numbers</h3><p>I’m a football fan and obs
 // An empty box that scroll.js draws a picture in. Order on the page = order in scroll.js.
 const art='<div class="art"></div>';
 const homePage=L=>`<div id="flow"><canvas id="lights" aria-hidden="true"></canvas>
-<section class="hero" id="hero"><div class="txt"><h1>${C.name}</h1><p class="line">I’m a solicitor who builds software.</p><p class="lead">This is my portfolio: consulting for law firms, software I’ve built and a blog.</p><a class="see" id="see" href="#consulting" data-umami-event="open-desk">See what I do<span aria-hidden="true">↓</span></a></div>${art}</section>
+<section class="hero" id="hero"><div class="txt"><h1>${C.name}</h1><p class="line">I trained as a lawyer. Now I build tools.</p><p class="lead">This is my portfolio: consulting for law firms, software I’ve built and a blog.</p><a class="see" id="see" href="#consulting" data-umami-event="open-desk">See what I do<span aria-hidden="true">↓</span></a></div>${art}</section>
 <section class="wide" id="consulting"><div class="txt">${CONSULT(L)}</div>${art}</section>
 <section class="row flip" id="work"><div class="txt">${INST}</div>${art}</section>
 <section class="row" id="about"><div class="txt">${ABOUT}</div>${art}</section>
@@ -41,14 +41,14 @@ const BAR=`<script>{const b=document.getElementById('bar'),d=document.documentEl
 const page=(title,desc,up,path,main,L)=>`<!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><title>${esc(title)}</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="${esc(desc)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website">
-${C.url?`<meta property="og:image" content="${C.url}/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Adam Kohler, portfolio. I’m a solicitor who builds software. Beside a night skyline"><meta property="og:site_name" content="${C.name}"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="${C.url}/${path}"><meta property="og:url" content="${C.url}/${path}"><link rel="alternate" type="application/rss+xml" href="${C.url}/feed.xml">`:''}
+${C.url?`<meta property="og:image" content="${C.url}/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Adam Kohler, portfolio. I trained as a lawyer. Now I build tools. Beside a night skyline"><meta property="og:site_name" content="${C.name}"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="${C.url}/${path}"><meta property="og:url" content="${C.url}/${path}"><link rel="alternate" type="application/rss+xml" href="${C.url}/feed.xml">`:''}
 <meta name="theme-color" content="#000000"><link rel="stylesheet" href="${up}style.css">
 ${C.umami.websiteId?`<script defer src="${C.umami.script}" data-website-id="${C.umami.websiteId}"></script>`:''}</head><body${path?"":` class="home"`}><div id="bar"></div><a class="skip" href="#main">Skip to content</a>
 ${nav(L)}<main id="main">${main}</main>${foot()}${path?'':`<script src="scroll.js"></script><script src="desk.js"></script>`}${BAR}</body></html>`;
 for(const d of['blog','fonts'])fs.rmSync('../'+d,{recursive:true,force:true});
 const out=(f,t)=>{fs.mkdirSync('../'+f.split('/').slice(0,-1).join('/'),{recursive:true});fs.writeFileSync('../'+f,t)};
 const site=up=>({home:i=>(up||'./')+(i?'#'+i:''),blog:()=>up+'blog/',post:s=>up+`blog/${s}/`});
-const D='The portfolio of Adam Kohler, a solicitor who builds software. Consulting for law firms, projects and a blog.';
+const D='The portfolio of Adam Kohler, who trained as a lawyer and now builds tools. Consulting for law firms, projects and a blog.';
 out('style.css',FACE+css);fs.mkdirSync('../fonts',{recursive:true});fs.cpSync('fonts','../fonts',{recursive:true});out('.nojekyll','');out('scroll.js',scrollJs);fs.copyFileSync('share.png','../share.png');out('desk.js',deskJs);
 let L=site('');out('index.html',page(C.name+' · Portfolio',D,'','',homePage(L),L));
 L=site('../');out('blog/index.html',page('Journal · '+C.name,D,'../','blog/',blogPage(L),L));
