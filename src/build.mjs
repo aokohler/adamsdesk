@@ -44,7 +44,7 @@ const page=(title,desc,up,path,main,L)=>`<!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><title>${esc(title)}</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="${esc(desc)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website">
 ${C.url?`<meta property="og:image" content="${C.url}/share.png${v(fs.readFileSync('share.png'))}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Adam Kohler, portfolio. I trained as a lawyer. Now I build tools. Beside a night skyline"><meta property="og:site_name" content="${C.name}"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="${C.url}/${path}"><meta property="og:url" content="${C.url}/${path}"><link rel="alternate" type="application/rss+xml" href="${C.url}/feed.xml">`:''}
-<meta name="theme-color" content="#000000"><link rel="stylesheet" href="${up}style.css${v(css)}">
+<meta name="theme-color" content="#262624"><link rel="stylesheet" href="${up}style.css${v(css)}">
 ${C.umami.websiteId?`<script defer src="${C.umami.script}" data-website-id="${C.umami.websiteId}"></script>`:''}</head><body${path?"":` class="home"`}><div id="bar"></div><a class="skip" href="#main">Skip to content</a>
 ${nav(L)}<main id="main">${main}</main>${foot()}${path?'':`<script src="scroll.js${v(scrollJs)}"></script><script src="desk.js${v(deskJs)}"></script>`}${BAR}</body></html>`;
 for(const d of['blog','fonts'])fs.rmSync('../'+d,{recursive:true,force:true});
