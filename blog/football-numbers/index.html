@@ -1,18 +1,18 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><title>Football, by the numbers</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="How a 200-year-old piece of maths works out how likely a player is to make two fouls. With a version you can try."><meta property="og:title" content="Football, by the numbers"><meta property="og:description" content="How a 200-year-old piece of maths works out how likely a player is to make two fouls. With a version you can try."><meta property="og:type" content="website">
-<meta property="og:image" content="https://adamkohler.dev/share.png?v=ac6aaaec"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Adam Kohler, portfolio. I trained as a lawyer. Now I build tools. Beside a night skyline"><meta property="og:site_name" content="Adam Kohler"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://adamkohler.dev/blog/football-numbers/"><meta property="og:url" content="https://adamkohler.dev/blog/football-numbers/"><link rel="alternate" type="application/rss+xml" href="https://adamkohler.dev/feed.xml">
-<meta name="theme-color" content="#181817"><link rel="stylesheet" href="../../style.css?v=4951704c">
-</head><body><div id="bar"></div><a class="skip" href="#main">Skip to content</a>
-<header><nav aria-label="Main"><a class="me" href="../../">Adam Kohler</a><a href="../../#consulting">Consulting</a><a href="../../#work">Work</a><a href="../../#about">About</a><a href="../../#contact">Contact</a><a href="../../blog/">Blog</a><time aria-hidden="true"></time></nav></header><main id="main"><div class="shell"><section class="win"><div class="tb"><span><a href="../../blog/">← All articles</a></span></div><div class="in"><article class="post"><h1>Football, by the numbers</h1><p><time datetime="2026-12-24">24 December 2026</time></p><p class="tags"><span>football</span><span>statistics</span><span>python</span></p><div class="body"><p>Most football statistics tell you what has already happened. I wanted to know what was likely to happen next, so I built an agent that works it out.</p>
+<meta property="og:image" content="https://adamkohler.dev/share.png?v=0f2f9e8f"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Adam Kohler, portfolio. I trained as a lawyer. Now I build tools. Beside a skyline"><meta property="og:site_name" content="Adam Kohler"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://adamkohler.dev/blog/football-numbers/"><meta property="og:url" content="https://adamkohler.dev/blog/football-numbers/"><link rel="alternate" type="application/rss+xml" href="https://adamkohler.dev/feed.xml">
+<meta name="theme-color" content="#ffffff"><link rel="stylesheet" href="../../style.css?v=e3551e9c">
+</head><body><a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main"><a class="me" href="../../">Adam Kohler</a><a href="../../#consulting">Consulting</a><a href="../../#work">Work</a><a href="../../#about">About</a><a href="../../#contact">Contact</a><a href="../../blog/">Blog</a></nav></header><main id="main"><div class="wrap page"><article class="post"><p class="back"><a href="../../blog/">All articles</a></p><h1>Football, by the numbers</h1><p class="soft"><time datetime="2026-12-24">24 December 2026</time></p><div class="body"><p>Most football statistics tell you what has already happened. I wanted to know what was likely to happen next, so I built an agent that works it out.</p>
 <p>It covers several sports, but I use it mostly for fouls and tackles in football. They get far less attention than goals, and there are a lot more of them to learn from.</p>
 
-<hr><h2><span class="num">1.</span>The idea in one minute</h2>
+<h2>The idea in one minute</h2>
 <p>Say a player averages 1.5 fouls a match. That doesn’t mean he makes one and a half fouls. Some days it’s none, some days it’s four. What I want to know is how often each of those happens.</p>
 <p>The Poisson model answers that question. It’s named after Siméon Denis Poisson, a French mathematician who published it in the 1830s. You give it one number, the average, and it gives you the chance of seeing none, one, two, three and so on.</p>
 <p>For the player who averages 1.5, it says he’ll make at least two fouls about 44% of the time. That’s less than half, even though his average is well above one.</p>
 
-<hr><h2><span class="num">2.</span>Try it</h2>
+<h2>Try it</h2>
 <p>Move the sliders. The blue bars are the outcomes that count.</p>
 <div class="demo" id="pois"><h3>How likely is it?</h3>
 <label for="favg">Average fouls per 90 minutes <b id="favgv"></b></label><input type="range" id="favg" min="0.2" max="4" step="0.1" value="1.5">
@@ -22,7 +22,7 @@
 <p class="say" id="fsay" aria-live="polite"></p></div>
 <p>Try taking the minutes down to 60. The average hasn’t changed, but the chance of two fouls drops from 44% to 26%. A substitute and a starter with the same average are very different players.</p>
 
-<hr><h2><span class="num">3.</span>The maths, if you want it</h2>
+<h2>The maths, if you want it</h2>
 <p>This is the whole model in Python:</p>
 <pre><code>from math import exp, factorial
 
@@ -35,12 +35,12 @@ def at_least(n, average):
 average = 1.5 * 90 / 90   # fouls per 90, times minutes played
 print(at_least(2, average))   # 0.442</code></pre>
 
-<hr><h2><span class="num">4.</span>What I wanted from the agent</h2>
+<h2>What I wanted from the agent</h2>
 <p>The formula is the easy part. The work is in getting a good average to put into it, for the right player, in the right match. I set a few rules:</p>
 <ul><li><strong>A range of leagues</strong></li><li><strong>Search by match</strong></li><li><strong>No waiting for the line-ups</strong></li><li><strong>Free data only</strong></li></ul>
 <p>It can also compare its answer with the published odds. Odds are a probability written another way: 2.50 is one divided by 2.50, or 40%, before the bookmaker’s margin.</p>
 
-<hr><h2><span class="num">5.</span>What the model misses</h2>
+<h2>What the model misses</h2>
 <p>Poisson assumes that every foul is independent and that the rate stays the same all match. Football doesn’t work like that.</p>
 <ul><li>A player on a yellow card has a good reason to be careful.</li><li>Some referees blow for everything. Others don’t.</li><li>A full back facing a quick winger will have a busier night than usual.</li><li>An average from five matches is mostly luck.</li></ul>
 <p>So I treat the number as a starting point. The only real test is to write the prediction down before the match, then check it afterwards, over a lot of matches.</p>
@@ -54,4 +54,4 @@ const draw=()=>{const a=+$('favg').value,m=+$('fmin').value,l=a*m/90,p=[0,1,2,3,
  const c=p.slice(n).reduce((x,y)=>x+y,0)*100,t=c<1?'less than 1':c>99?'more than 99':Math.round(c);$('fsay').textContent=`He makes ${n} or more fouls in ${t}% of matches like this.`};
 picks.forEach(b=>b.onclick=()=>{n=+b.dataset.n;draw()});for(const i of['favg','fmin'])$(i).addEventListener('input',draw);draw();
 }</script>
-<p>Adam</p></div><div class="entry">Previous article<h2><a href="../../blog/hebrew-app/">Building a Hebrew app, and learning to use it</a></h2></div></article></div></section></div></main><footer><span>© 2026 Adam Kohler</span></footer><script>{const b=document.getElementById('bar'),d=document.documentElement,f=()=>b.style.transform=`scaleX(${Math.min(1,scrollY/Math.max(1,d.scrollHeight-innerHeight))})`;addEventListener('scroll',f,{passive:true});f()}</script></body></html>
+<p>Adam</p></div><p class="next">Previous article: <a href="../../blog/hebrew-app/">Building a Hebrew app, and learning to use it</a></p></article></div></main><footer><span>© 2026 Adam Kohler</span></footer></body></html>

@@ -43,5 +43,5 @@ const c=document.getElementById('grid'),g=c.getContext('2d'),out=document.getEle
 const o=[...Array(T).keys()];for(let i=T-1;i;i--){const j=Math.floor(r()*(i+1));[o[i],o[j]]=[o[j],o[i]]}const rank=Array(T).fill(-1);o.slice(0,588).forEach((x,i)=>rank[x]=i);
 const draw=()=>{const w=c.clientWidth;if(!w)return;const d=Math.min(devicePixelRatio||1,2),b=c.getBoundingClientRect();if(c.width!==Math.round(w*d)){c.width=Math.round(w*d);c.height=Math.round(w*28/43*d)}
  const p=Math.max(0,Math.min(1,(innerHeight*.72-b.top)/(innerHeight*.62))),done=Math.round(p*588),s=c.width/43;g.clearRect(0,0,c.width,c.height);
- for(let i=0;i<T;i++){const bad=rank[i]>=done,k=bad?.74:.46;g.fillStyle=bad?'#8fb0ff':rank[i]<0?'#4a4a4a':'#f6f4f0';g.fillRect((i%43+.5-k/2)*s,(Math.floor(i/43)+.5-k/2)*s,s*k,s*k)}out.textContent=588-done};
+ for(let i=0;i<T;i++){const bad=rank[i]>=done,k=bad?.74:rank[i]<0?.4:.6,x=(i%43+.5-k/2)*s,y=(Math.floor(i/43)+.5-k/2)*s;if(bad||rank[i]<0){g.fillStyle=bad?'#1d3fa8':'#c9d0de';g.fillRect(x,y,s*k,s*k)}else{g.strokeStyle='#8791a8';g.lineWidth=Math.max(1,s*.08);g.strokeRect(x,y,s*k,s*k)}}out.textContent=588-done};
 addEventListener('scroll',draw,{passive:true});const ro=new ResizeObserver(draw);ro.observe(c)}</script>

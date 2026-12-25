@@ -1,34 +1,34 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><title>Building a Hebrew app, and learning to use it</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="What 26 versions taught me about features, habits and starting small."><meta property="og:title" content="Building a Hebrew app, and learning to use it"><meta property="og:description" content="What 26 versions taught me about features, habits and starting small."><meta property="og:type" content="website">
-<meta property="og:image" content="https://adamkohler.dev/share.png?v=ac6aaaec"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Adam Kohler, portfolio. I trained as a lawyer. Now I build tools. Beside a night skyline"><meta property="og:site_name" content="Adam Kohler"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://adamkohler.dev/blog/hebrew-app/"><meta property="og:url" content="https://adamkohler.dev/blog/hebrew-app/"><link rel="alternate" type="application/rss+xml" href="https://adamkohler.dev/feed.xml">
-<meta name="theme-color" content="#181817"><link rel="stylesheet" href="../../style.css?v=4951704c">
-</head><body><div id="bar"></div><a class="skip" href="#main">Skip to content</a>
-<header><nav aria-label="Main"><a class="me" href="../../">Adam Kohler</a><a href="../../#consulting">Consulting</a><a href="../../#work">Work</a><a href="../../#about">About</a><a href="../../#contact">Contact</a><a href="../../blog/">Blog</a><time aria-hidden="true"></time></nav></header><main id="main"><div class="shell"><section class="win"><div class="tb"><span><a href="../../blog/">← All articles</a></span></div><div class="in"><article class="post"><h1>Building a Hebrew app, and learning to use it</h1><p><time datetime="2026-12-11">11 December 2026</time></p><p class="tags"><span>hebrew</span><span>habits</span><span>apps</span></p><div class="body"><p>I live in Tel Aviv and I’m learning Hebrew. I take lessons, but between them I wasn’t practising enough. I wanted something on my phone that made it easy to do a little every day.</p>
+<meta property="og:image" content="https://adamkohler.dev/share.png?v=0f2f9e8f"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Adam Kohler, portfolio. I trained as a lawyer. Now I build tools. Beside a skyline"><meta property="og:site_name" content="Adam Kohler"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://adamkohler.dev/blog/hebrew-app/"><meta property="og:url" content="https://adamkohler.dev/blog/hebrew-app/"><link rel="alternate" type="application/rss+xml" href="https://adamkohler.dev/feed.xml">
+<meta name="theme-color" content="#ffffff"><link rel="stylesheet" href="../../style.css?v=e3551e9c">
+</head><body><a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main"><a class="me" href="../../">Adam Kohler</a><a href="../../#consulting">Consulting</a><a href="../../#work">Work</a><a href="../../#about">About</a><a href="../../#contact">Contact</a><a href="../../blog/">Blog</a></nav></header><main id="main"><div class="wrap page"><article class="post"><p class="back"><a href="../../blog/">All articles</a></p><h1>Building a Hebrew app, and learning to use it</h1><p class="soft"><time datetime="2026-12-11">11 December 2026</time></p><div class="body"><p>I live in Tel Aviv and I’m learning Hebrew. I take lessons, but between them I wasn’t practising enough. I wanted something on my phone that made it easy to do a little every day.</p>
 <p>So I built an app with Claude. It’s now on version 26. The most useful thing I learned is that building it and using it are two separate jobs.</p>
 
-<hr><h2><span class="num">1.</span>What I built</h2>
+<h2>What I built</h2>
 <p>It began as a way to look up verbs from my lock screen. Because each new feature only took a description, the list grew quickly:</p>
 <ul><li>Flashcards from my lesson notes</li><li>Drills for 136 verbs, and a dictionary lookup</li><li>Homework sets and listening practice</li><li>Streaks, sounds and up to three reminders a day</li><li>A Hebrew keyboard, because the iPhone one kept causing problems</li></ul>
 <p>All of it worked. I still wasn’t opening it enough.</p>
 
-<hr><h2><span class="num">2.</span>What the research says about habits</h2>
+<h2>What the research says about habits</h2>
 <p>I asked Claude to look into what gets people to come back to something. Two findings changed how I think about it.</p>
 <p><strong>Coming back matters more than never missing.</strong> A <a href="https://doi.org/10.1038/s41586-021-04128-4">study of about 61,000 gym members</a> tested dozens of ways to encourage people to exercise. The most effective was a very small reward for returning after a missed workout.</p>
 <p><strong>Habits take longer than a week.</strong> Typical estimates are around two months, and it varies a lot from person to person. I had been judging myself after seven days.</p>
 
-<hr><h2><span class="num">3.</span>Check what you’re learning from</h2>
+<h2>Check what you’re learning from</h2>
 <p>My word list came from scanned lesson notes, and the scan had introduced mistakes. Of 1,204 entries, 588 needed correcting. Some only needed tidying, but others had the wrong letters or the wrong meaning. The word for road, <bdi lang="he">כביש</bdi>, had come out as <bdi lang="he">קבש</bdi>.</p>
 <figure class="fix"><canvas id="grid" role="img" aria-label="1,204 squares, one per word. 588 are blue and turn white as they are corrected."></canvas><figcaption>My 1,204 words, one square each. Blue ones were scanned wrong and turn white as they’re fixed. <b id="left">588</b> to go.</figcaption></figure>
 <p>AI can work through a list like that quickly, which is a good reason to ask it to check the basics before adding anything new. Here are three words from the corrected list.</p>
 
 <div class="demo"><h3>Try three words</h3><div class="word" id="word" lang="he" dir="rtl"></div><div id="opts"></div><p class="say" id="qsay" aria-live="polite"></p><button class="main" id="next" hidden>Next word</button></div>
 
-<hr><h2><span class="num">4.</span>Removing things helped most</h2>
+<h2>Removing things helped most</h2>
 <p>The home screen had filled up with menus, decks and options. Each one was a small decision to make before I could start.</p>
 <p>Now the app opens with one question I can answer straight away, and one button for a two-minute session. The reminders stop for the day as soon as I’ve done a round.</p>
 
-<hr><h2><span class="num">5.</span>What I’d do differently</h2>
+<h2>What I’d do differently</h2>
 <ul><li><strong>Start with the smallest useful version</strong> and use it for a week before adding to it.</li><li><strong>Check the content first.</strong> Good features can’t fix a wrong word list.</li><li><strong>Ask what is stopping you.</strong> A broken keyboard was. A missing sound effect wasn’t.</li></ul>
 <p>It’s too early to say whether the habit will stick. I’ll write an update in a couple of months.</p>
 <script>{
@@ -48,6 +48,6 @@ const c=document.getElementById('grid'),g=c.getContext('2d'),out=document.getEle
 const o=[...Array(T).keys()];for(let i=T-1;i;i--){const j=Math.floor(r()*(i+1));[o[i],o[j]]=[o[j],o[i]]}const rank=Array(T).fill(-1);o.slice(0,588).forEach((x,i)=>rank[x]=i);
 const draw=()=>{const w=c.clientWidth;if(!w)return;const d=Math.min(devicePixelRatio||1,2),b=c.getBoundingClientRect();if(c.width!==Math.round(w*d)){c.width=Math.round(w*d);c.height=Math.round(w*28/43*d)}
  const p=Math.max(0,Math.min(1,(innerHeight*.72-b.top)/(innerHeight*.62))),done=Math.round(p*588),s=c.width/43;g.clearRect(0,0,c.width,c.height);
- for(let i=0;i<T;i++){const bad=rank[i]>=done,k=bad?.74:.46;g.fillStyle=bad?'#8fb0ff':rank[i]<0?'#4a4a4a':'#f6f4f0';g.fillRect((i%43+.5-k/2)*s,(Math.floor(i/43)+.5-k/2)*s,s*k,s*k)}out.textContent=588-done};
+ for(let i=0;i<T;i++){const bad=rank[i]>=done,k=bad?.74:rank[i]<0?.4:.6,x=(i%43+.5-k/2)*s,y=(Math.floor(i/43)+.5-k/2)*s;if(bad||rank[i]<0){g.fillStyle=bad?'#1d3fa8':'#c9d0de';g.fillRect(x,y,s*k,s*k)}else{g.strokeStyle='#8791a8';g.lineWidth=Math.max(1,s*.08);g.strokeRect(x,y,s*k,s*k)}}out.textContent=588-done};
 addEventListener('scroll',draw,{passive:true});const ro=new ResizeObserver(draw);ro.observe(c)}</script>
-<p>Adam</p></div><div class="entry"><a href="../../blog/">All articles</a></div></article></div></section></div></main><footer><span>© 2026 Adam Kohler</span></footer><script>{const b=document.getElementById('bar'),d=document.documentElement,f=()=>b.style.transform=`scaleX(${Math.min(1,scrollY/Math.max(1,d.scrollHeight-innerHeight))})`;addEventListener('scroll',f,{passive:true});f()}</script></body></html>
+<p>Adam</p></div></article></div></main><footer><span>© 2026 Adam Kohler</span></footer></body></html>
