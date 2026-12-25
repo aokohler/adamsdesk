@@ -78,10 +78,10 @@ const paint=()=>{if(!w)return;const d=cv.width/w;off=Math.round(Math.max(0,Math.
  cx.setTransform(d,0,0,d,0,0);cx.clearRect(0,0,w,h);cx.setTransform(d,0,0,d,0,-off*d);
  for(const b of[boxes[0],boxes[S-1]])if(b[1]<off+h&&b[1]+400*b[2]>off)town(b);
  // Every picture stays faintly drawn, like windows with the lights off, until the lit ones arrive.
- for(let j=1;j<S-1;j++){const q=boxes[j],k=q[2];if(q[1]>off+h||q[1]+400*k<off)continue;for(const p of shapes[j])if(p[4]>.02){cx.fillStyle=`rgba(${p[3][0]},${p[3][1]},${p[3][2]},${p[4]*(j>3?.42:.24)})`;cx.fillRect(q[0]+(p[0]-p[2]/2)*k,q[1]+(p[1]-p[2]/2)*k,p[2]*k,p[2]*k)}}
+ for(let j=1;j<S-1;j++){const q=boxes[j],k=q[2];if(q[1]>off+h||q[1]+400*k<off)continue;for(const p of shapes[j])if(p[4]>.02){cx.fillStyle=`rgba(${p[3][0]},${p[3][1]},${p[3][2]},${p[4]*(j>3?.8:.3)})`;cx.fillRect(q[0]+(p[0]-p[2]/2)*k,q[1]+(p[1]-p[2]/2)*k,p[2]*k,p[2]*k)}}
  const i=Math.min(S-2,Math.floor(cur)),f=cur-i,A=shapes[i],Z=shapes[i+1],P=boxes[i],Q=boxes[i+1];
  for(let n=0;n<N;n++){let t=Math.max(0,Math.min(1,(f-order[n]*.4)/.6));t=still.matches?+(f>.5):ease(t);const a=A[n],z=Z[n],m=Math.sin(t*Math.PI),k=P[2]+(Q[2]-P[2])*t,b=m*swing[n]*150*(1-self.scatter*.65),e=self.scatter*m,F=fly[n];
-  let o=a[4]+(z[4]-a[4])*t;if(i===0&&t<1){const on=Math.max(.13,Math.min(1,(.44+f*5-wake[n])*4));o*=on+(1-on)*t}o*=1-(w>760?.5:.72)*m;if(e&&o>.02)o+=(1-o)*e*.4;
+  let o=a[4]+(z[4]-a[4])*t;if(i===0&&t<1){const on=Math.max(.13,Math.min(1,(.44+f*5-wake[n])*4));o*=on+(1-on)*t}o*=1-(w>760?.5:.94)*m;if(e&&o>.02)o+=(1-o)*e*.4;
   if(o<.02)continue;const x0=P[0]+a[0]*P[2],y0=P[1]+a[1]*P[2],X=x0+(Q[0]+z[0]*Q[2]-x0)*t+b*k+e*F[0]*k*70,Y=y0+(Q[1]+z[1]*Q[2]-y0)*t-Math.abs(b)*.5*k-e*(.3+F[1])*k*55;if(Y<off-9||Y>off+h+9)continue;
   const c=t<.5?a[3]:z[3],s=(a[2]+(z[2]-a[2])*t)*k*(1+e*.15),sw=s*((a[5]||1)+((z[5]||1)-(a[5]||1))*t);cx.fillStyle=`rgba(${c[0]},${c[1]},${c[2]},${o})`;cx.fillRect(X-sw/2,Y-s/2,sw,s)}};
 const tick=()=>{raf=0;const t=want();cur=still.matches||cur<0||Math.abs(t-cur)<.002?t:cur+(t-cur)*.25;paint();if(cur!==t)raf=requestAnimationFrame(tick)};
