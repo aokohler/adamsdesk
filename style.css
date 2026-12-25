@@ -12,6 +12,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 [hidden]{display:none!important}.soft{color:var(--soft)}
 .skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--ink);color:#fff;padding:12px;z-index:99}
 .wrap{max-width:1200px;margin:auto;padding:0 24px}
+/* a short example of consulting work */
+.case{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}.case h3{font-size:clamp(20px,2vw,23px);line-height:1.25;letter-spacing:-.012em}.case p{margin-top:8px}
+@media(min-width:761px){.split>.case{grid-column:2;margin:8px 0 22px}}
 /* menu */
 header{position:sticky;top:0;height:var(--bar);background:var(--bg);border-bottom:1px solid var(--line);z-index:20}
 nav{display:flex;align-items:center;max-width:1200px;height:100%;margin:auto;padding:0 24px;gap:30px;font-size:16px}
