@@ -20,10 +20,10 @@ nav .me{font-weight:680;font-size:19px;letter-spacing:-.015em;margin-right:auto}
 @media(max-width:640px){nav{gap:clamp(7px,2.7vw,14px);padding:0 16px;font-size:clamp(12.5px,3.6vw,14.5px)}nav .me{font-size:clamp(14.5px,4.2vw,17px)}}
 @media(max-width:345px){nav a[href$="#work"]{display:none}}
 /* home: ordinary sections, with the skyline's lit windows drawn behind the text */
-#flow{position:relative}/* the squares pass behind words and pictures, except the Hebrew app, where they land on the screen */
-#lights{z-index:1}#flow :is(h1,h2,h3,p,picture,.posts,.ways){position:relative;z-index:2}#flow .onapp picture{z-index:0}
+#flow{position:relative}/* the squares pass behind the words */
+#lights{z-index:1}#flow :is(h1,h2,h3,p,.posts,.ways){position:relative;z-index:2}
 #lights{position:absolute;left:0;top:0;width:100%;height:150vh;height:150lvh;pointer-events:none}
-.art{aspect-ratio:1;width:66%;max-width:250px;margin-top:30px}#flow:not(.on) .art,#flow:not(.on) #lights{display:none}.proj>.art{width:62%;max-width:240px}.title .art{width:46%;max-width:180px;margin:24px 0 0}
+.art{aspect-ratio:1;width:66%;max-width:250px;margin-top:30px}#flow:not(.on) .art,#flow:not(.on) #lights{display:none}.proj>.art{width:66%;max-width:250px}.app>.art{width:80%;max-width:290px}@media(max-width:760px){.app>.art{margin-left:-54px}}.title .art{width:46%;max-width:180px;margin:24px 0 0}
 section{padding-top:var(--gap)}
 .line{color:var(--ink);font-size:clamp(23px,3vw,34px);line-height:1.22;letter-spacing:-.015em;font-weight:480;text-wrap:balance}
 .lead{font-size:clamp(17px,1.6vw,20px);line-height:1.5;max-width:38ch}
@@ -34,9 +34,8 @@ section{padding-top:var(--gap)}
 .more{line-height:48px}
 .art.city{display:block;width:100%;max-width:none;aspect-ratio:auto;height:290px;margin-top:auto;pointer-events:none}.hero .city{flex:1 1 230px;min-height:230px;max-height:400px;height:auto;margin-top:22px}
 .tint{background:var(--tint);margin-top:var(--gap);padding:var(--gap) 0}
-picture{display:block}img{display:block;width:100%;height:auto}
-#work picture{margin-top:44px}@media(max-width:760px){#work img{border-radius:8px}#work picture{margin-top:36px}}
-.proj{margin-top:44px}.proj+.proj{margin-top:80px;padding-top:56px;border-top:1px solid var(--line)}.proj picture{margin-top:48px}.proj>.art{margin-top:36px}#work .made picture{width:86%;max-width:310px;margin-inline:auto}.made .art{width:54%;max-width:200px;margin:44px auto 0}.proj .chart{margin-top:60px;max-width:300px}.proj .chart .art{width:100%;max-width:none}.axis{display:grid;grid-template-columns:repeat(7,1fr);margin:8px 0 0;text-align:center;font-size:16px;color:var(--soft)}.note{font-size:16px;line-height:1.45;color:var(--soft);margin-top:8px}
+
+.proj{margin-top:44px}.proj+.proj{margin-top:80px;padding-top:56px;border-top:1px solid var(--line)}.proj>.art{margin-top:36px}.proj .chart{margin-top:36px;max-width:260px}.proj .chart .art{width:100%;max-width:none}.axis{display:grid;grid-template-columns:repeat(7,1fr);margin:8px 0 0;text-align:center;font-size:16px;color:var(--soft)}.note{font-size:16px;line-height:1.45;color:var(--soft);margin-top:8px}
 .posts{margin-top:36px}.entry{display:block;text-decoration:none;color:var(--text);padding:26px 0 28px;border-top:1px solid var(--line)}.entry time{color:var(--soft);font-size:16px}.entry h2,.entry h3{font-size:clamp(24px,2.6vw,32px);line-height:1.18;margin:6px 0 0}.entry p{margin-top:8px}.entry:hover :is(h2,h3){text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
 .mail{font-size:clamp(24px,3.4vw,40px);font-weight:520;letter-spacing:-.02em;line-height:1.2;margin-top:20px}.mail a{white-space:nowrap}
 .ways{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.ways>*{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 15px;background:#fff;border:1px solid #c3cbdb;border-radius:6px;color:var(--ink);text-decoration:none;font-size:16px;line-height:1}.ways>*:hover{border-color:var(--ink)}.ways svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -47,9 +46,8 @@ footer{background:var(--ink);color:#fff;padding:20px 24px;font-size:15px}footer 
 .hero{padding-top:clamp(56px,12vh,130px);min-height:min(calc(100svh - var(--bar)),820px)}.hero h1{font-size:clamp(76px,8.4vw,112px)}.hero .line{margin-top:24px}.go{margin-top:38px}
 .hero .city,.end .city{position:absolute;left:0;bottom:0;max-height:none;margin:0}.hero .city{height:min(68%,500px)}.hero .wrap,.end .wrap{position:relative;z-index:2}
 .split{display:grid;grid-template-columns:7fr 5fr;gap:0 8%}.split>h2{grid-row:1/9}.split>p{margin:0 0 18px;align-self:start}.split.intro{margin-top:18px;align-items:start}.split.intro .line,.split.intro div p:first-child{margin-top:0}
-.made{display:grid;grid-template-columns:1fr 1fr;gap:0 8%;align-items:center;margin-top:64px}#work .made picture{max-width:370px;width:100%;margin:0;justify-self:center}.made .art{width:100%;max-width:300px;margin:0;justify-self:center}.proj .chart{max-width:260px;margin-top:34px}
-.proj{display:grid;grid-template-columns:7fr 5fr;gap:0 8%;align-items:center;margin-top:84px}.proj+.proj{margin-top:120px;padding-top:0;border:0}.proj picture,.proj>.art{grid-area:1/1;margin-top:0}.say{grid-area:1/2}.built picture{grid-area:1/1/3/2}.built .say{align-self:end}.built .chart{grid-area:2/2;align-self:start}.proj>.art{width:100%;max-width:340px;justify-self:center}.title{display:flex;align-items:center;justify-content:space-between}.title .art{width:220px;max-width:none;margin:0 6% 0 0}.split .art{width:100%;max-width:320px;grid-column:2;margin:34px 0 0}
-.proj:nth-of-type(2) picture{max-width:340px;justify-self:center}
+.proj>.chart{max-width:330px;width:100%}
+.proj{display:grid;grid-template-columns:7fr 5fr;gap:0 8%;align-items:center;margin-top:84px}.proj+.proj{margin-top:120px;padding-top:0;border:0}.proj>.art,.proj>.chart{grid-area:1/1;margin-top:0;justify-self:center}.say{grid-area:1/2}.proj>.art{width:100%;max-width:340px;justify-self:center}.title{display:flex;align-items:center;justify-content:space-between}.title .art{width:220px;max-width:none;margin:0 6% 0 0}.split .art{width:100%;max-width:320px;grid-column:2;margin:34px 0 0}
 .posts{margin-top:52px}.entry{display:grid;grid-template-columns:220px 1fr}.entry time{grid-row:span 2;padding-top:12px}
 .end{min-height:640px}.end .city{height:440px}.end .wrap{width:100%}}
 /* blog */
