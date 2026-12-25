@@ -1,7 +1,9 @@
 // node src/build.mjs  ->  the site in the main folder, and src/preview/index.html (one-file preview)
-import fs from 'node:fs';
+import fs from 'node:fs';import{createHash}from'node:crypto';
 process.chdir(import.meta.dirname);
 const C=JSON.parse(fs.readFileSync('site.config.json')),css=fs.readFileSync('style.css','utf8'),scrollJs=fs.readFileSync('scroll.js','utf8'),deskJs=fs.readFileSync('desk.js','utf8');
+// Changes whenever the file does, so a browser never mixes a new page with an old saved file.
+const v=t=>'?v='+createHash('sha256').update(t).digest('hex').slice(0,8);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
 const posts=fs.readdirSync('posts').filter(f=>f.endsWith('.html')).map(f=>{const t=fs.readFileSync('posts/'+f,'utf8'),m=t.match(/^<!--(\{.*?\})-->\n/s);
@@ -41,10 +43,10 @@ const BAR=`<script>{const b=document.getElementById('bar'),d=document.documentEl
 const page=(title,desc,up,path,main,L)=>`<!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><title>${esc(title)}</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="${esc(desc)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website">
-${C.url?`<meta property="og:image" content="${C.url}/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Adam Kohler, portfolio. I trained as a lawyer. Now I build tools. Beside a night skyline"><meta property="og:site_name" content="${C.name}"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="${C.url}/${path}"><meta property="og:url" content="${C.url}/${path}"><link rel="alternate" type="application/rss+xml" href="${C.url}/feed.xml">`:''}
-<meta name="theme-color" content="#000000"><link rel="stylesheet" href="${up}style.css">
+${C.url?`<meta property="og:image" content="${C.url}/share.png${v(fs.readFileSync('share.png'))}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Adam Kohler, portfolio. I trained as a lawyer. Now I build tools. Beside a night skyline"><meta property="og:site_name" content="${C.name}"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="${C.url}/${path}"><meta property="og:url" content="${C.url}/${path}"><link rel="alternate" type="application/rss+xml" href="${C.url}/feed.xml">`:''}
+<meta name="theme-color" content="#000000"><link rel="stylesheet" href="${up}style.css${v(css)}">
 ${C.umami.websiteId?`<script defer src="${C.umami.script}" data-website-id="${C.umami.websiteId}"></script>`:''}</head><body${path?"":` class="home"`}><div id="bar"></div><a class="skip" href="#main">Skip to content</a>
-${nav(L)}<main id="main">${main}</main>${foot()}${path?'':`<script src="scroll.js"></script><script src="desk.js"></script>`}${BAR}</body></html>`;
+${nav(L)}<main id="main">${main}</main>${foot()}${path?'':`<script src="scroll.js${v(scrollJs)}"></script><script src="desk.js${v(deskJs)}"></script>`}${BAR}</body></html>`;
 for(const d of['blog','fonts'])fs.rmSync('../'+d,{recursive:true,force:true});
 const out=(f,t)=>{fs.mkdirSync('../'+f.split('/').slice(0,-1).join('/'),{recursive:true});fs.writeFileSync('../'+f,t)};
 const site=up=>({home:i=>(up||'./')+(i?'#'+i:''),blog:()=>up+'blog/',post:s=>up+`blog/${s}/`});
