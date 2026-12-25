@@ -21,6 +21,20 @@ const town=box=>{const k=box[2],L=-box[0]/k,E=(w-box[0])/k;cx.save();cx.translat
  cx.fillStyle=ACC;cx.fillRect(114.2,11,5.6,5.6);cx.restore()};
 const city=()=>{const a=[];
  for(const[x,w,h,k]of H){const n=Math.floor(w/9);for(let t=10;t<h-7;t+=10)for(let i=0;i<n;i++){const g=(i-(n-1)/2)*.46,u=k==='r'?.5+.48*Math.sin(g):(i+.5)/n;a.push([x+u*w,400-t+dip(k,u)*t/h,5,LIT,.7+R()*.3,k==='r'?.95*Math.cos(g):k==='s'?1.3:k==='t'?.8:.9,k==='r'?[i,Math.floor((h-8-t)/10)]:0])}}return a};
+// Instrumenta: the set of documents that comes out of the form. Its answers are in blue.
+const page=()=>{const a=[],L=(x,y,X,Y,s=3.4,c=W,o=.9,gap=5)=>{const n=Math.max(1,Math.round(Math.hypot(X-x,Y-y)/gap));for(let i=0;i<=n;i++)a.push([x+(X-x)*i/n,y+(Y-y)*i/n,s,c,o])};
+ const rect=(x,y,w,h,o)=>{L(x,y,x+w,y,3.4,W,o);L(x+w,y+5,x+w,y+h,3.4,W,o);L(x+w-5,y+h,x,y+h,3.4,W,o);L(x,y+h-5,x,y+5,3.4,W,o)};
+ rect(4,214,126,178,.9);[232,284,336].forEach((y,i)=>{L(20,y,56,y,3.4,W,.6);rect(20,y+11,94,24,.5);L(30,y+23,[82,66,98][i],y+23,7,B,1,8)});
+ L(141,303,165,303,4.5,B,1,8);
+ for(const[x,y,o]of[[228,58,.45],[202,94,.65]]){L(x,y,x+142,y,3.4,W,o);L(x+146,y+4,x+170,y+28,3.4,W,o);L(x+170,y+33,x+170,y+262,3.4,W,o);L(x,y+5,x,y+31,3.4,W,o);L(x+149,y+262,x+165,y+262,3.4,W,o);L(x+16,y+18,x+88,y+18,3.4,W,o)}
+ L(176,130,318,130);L(322,134,346,158);L(346,163,346,392);L(341,392,176,392);L(176,387,176,135);L(318,135,318,158);L(323,158,341,158);
+ L(194,154,262,154,5.4,W,1,7);
+ [[326],[326,224,276],[290],[326],[326,194,230],[306],[326,254,326],[326],[250]].forEach(([end,p,q],i)=>{const y=184+i*22;if(!p)return L(194,y,end,y,3.4,W,.6);if(p>194)L(194,y,p-8,y,3.4,W,.6);L(p,y,q,y,7,B,1,8);if(q<end)L(q+9,y,end,y,3.4,W,.6)});
+ return a};
+const docs=()=>page().filter(p=>p[0]>170).map(p=>[(p[0]-272)*1.16+200,(p[1]-225)*1.16+200,p[2]*1.16,p[3],p[4]]);
+// Football: 1,000 squares, one per match, stacked by how many fouls a player who averages 1.5 makes. Two or more in blue.
+const poisson=()=>{const a=[],m=1.5;let left=1000,f=1;for(let k=0;k<7;k++){if(k)f*=k;const c=k===6?left:Math.round(1000*Math.pow(m,k)*Math.exp(-m)/f);left-=c;
+  for(let i=0;i<c;i++)a.push([8+k*56.5+(i%7)*6.7,392-Math.floor(i/7)*7.9,5.4,k>1?B:G,k>1?1:.75])}return a};
 // The blog: an open book.
 const book=()=>{const a=[],L=(m,v,u0,u1,s,c,o,gap=6)=>{for(let x=u0;x<=u1;x+=gap){const u=x/176;a.push([200+m*x,v-34*Math.sin(u*Math.PI*.9)+u*16,s,c,o])}};
  for(const m of[-1,1]){L(m,112,0,176,4.4,W,1);L(m,306,0,176,4.4,W,1);L(m,318,0,176,3.6,W,.5);for(let y=118;y<318;y+=6)a.push([200+m*176,y+5,4.4,W,1]);
@@ -46,7 +60,7 @@ const scales=()=>{const a=[],L=(x,y,X,Y,s=3.8,c=W,o=.9,gap=5.5)=>{const n=Math.m
 // The city again, with the round tower's windows spelling HELLO.
 const WORD=['#..#','#..#','####','#..#','#..#','','####','#...','###.','#...','####','','#...','#...','#...','#...','####','','#...','#...','#...','#...','####','','####','#..#','#..#','#..#','####'];
 const dust=()=>[R()*400,R()*400,1.6,G,.0];
-const first=pad(city(),dust),drawn=[first,pad(knot(),dust),pad(scales(),dust),pad(seats(),dust),pad(book(),dust),first.map(p=>{if(!p[4])return p;const c=p[6],on=c&&WORD[c[1]-2]?.[c[0]-1]==='#';return[p[0],p[1],on?6.4:5,on?A1:LIT,on?1:c?.02:.2+R()*.6,p[5]]})];
+const first=pad(city(),dust),drawn=[first,pad(knot(),dust),pad(docs(),dust),pad(scales(),dust),pad(poisson(),dust),pad(seats(),dust),pad(book(),dust),first.map(p=>{if(!p[4])return p;const c=p[6],on=c&&WORD[c[1]-2]?.[c[0]-1]==='#';return[p[0],p[1],on?6.4:5,on?A1:LIT,on?1:c?.02:.2+R()*.6,p[5]]})];
 const framed=art.map(e=>e.tagName==='PICTURE');let d0=0;const shapes=framed.map(f=>f?null:drawn[d0++]);
 const order=first.map(()=>R()),swing=first.map(()=>R()-.5),wake=first.map(()=>R()),fly=first.map(()=>[R()-.5,R(),R()*2-1]);
 // 0 to 1: a calmer, brighter drift from one picture to the next, used by the button on the first screen
