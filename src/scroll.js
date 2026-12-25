@@ -12,11 +12,11 @@ const H=[[4,40,96],[48,36,168],[88,58,352,'r'],[154,52,318,'t'],[214,54,288,'s']
 const dip=(k,u)=>k==='r'?9*Math.pow(2*u-1,2):k==='t'?Math.abs(u-.6)*20:0;
 const far=[];for(let x=-1400;x<1800;){const b=Math.round(20+R()*26),t=R(),l=[];for(let y=10;y<100;y+=9)for(let i=5;i<b-4;i+=8)if(R()<.2)l.push([x+i,y]);far.push([x,b,t,l]);x+=b}
 const town=box=>{const k=box[2],tall=w>760?22:64,L=-box[0]/k,E=(w-box[0])/k;cx.save();cx.translate(box[0],box[1]);cx.scale(k,k);cx.lineWidth=1/k;cx.lineJoin='round';
- for(const[x,b,t,l]of far){if(x+b<L||x>E)continue;const q=26+t*tall;cx.fillStyle='#232321';cx.strokeStyle='#403f3a';cx.fillRect(x,400-q,b,q);cx.strokeRect(x,400-q,b,q);cx.fillStyle='#75736c';for(const[X,y]of l)if(y<q-6)cx.fillRect(X-1.3,400-y-1.3,2.6,2.6)}
- cx.strokeStyle='#7f7d76';
+ for(const[x,b,t,l]of far){if(x+b<L||x>E)continue;const q=26+t*tall;cx.fillStyle='#161615';cx.strokeStyle='#35342f';cx.fillRect(x,400-q,b,q);cx.strokeRect(x,400-q,b,q);cx.fillStyle='#68665f';for(const[X,y]of l)if(y<q-6)cx.fillRect(X-1.3,400-y-1.3,2.6,2.6)}
+ cx.strokeStyle='#73716a';
  for(const[x,b,q,s]of H){const T=400-q,n=Math.floor(b/9),e=s==='t'?.6:s==='s'?4/6:(n-1)/n;
-  cx.beginPath();cx.moveTo(x,400);for(let i=0;i<=20;i++)cx.lineTo(x+b*i/20,T+dip(s,i/20));cx.lineTo(x+b,400);cx.closePath();cx.fillStyle='#1c1c1a';cx.fill();
-  if(s!=='r'){cx.fillStyle='#151513';cx.beginPath();cx.moveTo(x+b*e,400);cx.lineTo(x+b*e,T+dip(s,e));cx.lineTo(x+b,T+dip(s,1));cx.lineTo(x+b,400);cx.fill()}
+  cx.beginPath();cx.moveTo(x,400);for(let i=0;i<=20;i++)cx.lineTo(x+b*i/20,T+dip(s,i/20));cx.lineTo(x+b,400);cx.closePath();cx.fillStyle='#111110';cx.fill();
+  if(s!=='r'){cx.fillStyle='#0b0b0a';cx.beginPath();cx.moveTo(x+b*e,400);cx.lineTo(x+b*e,T+dip(s,e));cx.lineTo(x+b,T+dip(s,1));cx.lineTo(x+b,400);cx.fill()}
   cx.beginPath();cx.moveTo(x,400);for(let i=0;i<=20;i++)cx.lineTo(x+b*i/20,T+dip(s,i/20));cx.lineTo(x+b,400);if(s!=='r'){cx.moveTo(x+b*e,400);cx.lineTo(x+b*e,T+dip(s,e))}
   if(s==='r'){cx.moveTo(x+b/2-9,T);cx.lineTo(x+b/2-9,T-6);cx.lineTo(x+b/2+9,T-6);cx.lineTo(x+b/2+9,T);cx.moveTo(x+b/2,T-6);cx.lineTo(x+b/2,T-30)}
   else if(!s){cx.rect(x+6,T-7,11,7)}cx.stroke()}

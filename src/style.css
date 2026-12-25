@@ -1,4 +1,4 @@
-:root{color-scheme:dark;--bg:#262624;--ink:#f3f1ec;--soft:#bab7b0;--line:#46453f;--win:#2c2c29;--acc:#8fb0ff;--bar:49px;--serif:Newsreader,Georgia,serif}
+:root{color-scheme:dark;--bg:#181817;--ink:#f3f1ec;--soft:#bab7b0;--line:#3a3934;--win:#1e1e1c;--acc:#8fb0ff;--bar:49px;--serif:Newsreader,Georgia,serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Archivo,system-ui,sans-serif;overflow-x:clip}
