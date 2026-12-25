@@ -41,9 +41,15 @@ const book=()=>{const a=[],L=(m,v,u0,u1,s,c,o,gap=6)=>{for(let x=u0;x<=u1;x+=gap
   for(let i=0;i<6;i++)L(m,142+i*25,24,i===5?96:152,i===1&&m>0?6.4:4,i===1&&m>0?B:W,i===1&&m>0?1:.6,i===1&&m>0?8:6)}
  for(let y=112;y<320;y+=6)a.push([200,y,4.4,W,1]);return a};
 // Around a screenshot: a border of squares, three rows deep, that forms as you arrive and lifts off as you leave.
-const frame=(w,h)=>{const each=[334,333,333],a=[];
+const frame=(w,h,n=N)=>{const e=Math.floor(n/3),each=[n-2*e,e,e],a=[];
  each.forEach((n,r)=>{const d=[9,14.5,19][r],W2=w+2*d,H2=h+2*d,p=2*(W2+H2),s=Math.min(5,p/n*.62)*[1,.8,.6][r];
   for(let i=0;i<n;i++){let t=(i+(r%2)*.5)/n*p,x,y;if(t<W2){x=t;y=0}else if((t-=W2)<H2){x=W2;y=t}else if((t-=H2)<W2){x=W2-t;y=H2}else{x=0;y=H2-(t-W2)}a.push([x-d,y-d,s,(i*7+r*3)%23<3?B:W,[1,.6,.32][r]])}});return a};
+// The Hebrew app asks for the word "hat". The squares fill today's ring and spell the answer, כובע, on its screen; the rest form the border.
+// Measured on the 390-wide screenshot: the ring is at 62,184 and the empty space at 195,328.
+const WORD_HE=['.####....###..########.....###..#######....', '..###....###..#########....###..#########..', '..###....###.......####....####.....#####..', '..###....###........####...####.......####.', '..####...###........####...####........###.', '...###...###........####...####........###.', '...###...###........####...####........###.', '...###...###........####...####........###.', '...####.####........####...####........###.', '....###.###.........####...####.......####.', '....######..........####...####......####..', '#########.....###########..####.#########..', '#######.......###########..####.########...', '.##........................................'];
+const answer=(w,h)=>{const u=w/390,a=[];for(let i=0;i<120;i++){const t=-Math.PI/2+i/120*Math.PI*2,q=23.6+(i%2?1.6:-1.6);a.push([(62+q*Math.cos(t))*u,(184+q*Math.sin(t))*u,3*u,B,1])}
+ const p=2.65,c=WORD_HE[0].length;WORD_HE.forEach((l,y)=>[...l].forEach((v,x)=>v==='#'&&a.push([(195+(x-(c-1)/2)*p)*u,(328+(y-(WORD_HE.length-1)/2)*p)*u,2.25*u,B,1])));
+ return a.concat(frame(w,h,N-a.length))};
 const seats=()=>{const a=[];
  for(let y=0;y<7;y++)for(let x=0;x<19;x++){const u=(x-9)/9;if(y<6-3*u*u+.01)a.push([200+(x-9)*8,8+y*8,5.4,W,.95])}
  for(let r=0;r<12;r++){const q=128+r*21,n=Math.floor(q*1.8/14);for(let i=0;i<n;i++){const t=Math.PI/2+(i-(n-1)/2)*(1.8/n),x=200+q*Math.cos(t),y=q*Math.sin(t)+20;if(x>6&&x<394&&y<396){const m=Math.floor(n/2),hit=r===6&&(i===m+2||i===m+3),near=r>4&&r<8&&i>m-1&&i<m+6;a.push([x,y,hit?13:7,hit?A1:G,hit?1:near?.35:.8])}}}return a};
@@ -70,7 +76,7 @@ let w=0,h=0,boxes=[],mid=[],off=0,cur=-1,raf=0;
 const want=()=>{const vh=innerHeight,y=scrollY+vh/2;let c=0;for(let i=0;i<S-1;i++){let a=mid[i]+vh*.16,z=mid[i+1]-vh*.2;if(z-a<vh*.3){const m=(a+z)/2;a=m-vh*.15;z=m+vh*.15}if(y>=z)c=i+1;else{if(y>a)c=i+(y-a)/(z-a);break}}return c};
 const size=()=>{if(!cv.clientWidth)return w=0;const d=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,Y=cv.clientHeight,top=root.getBoundingClientRect().top;
  if(W!==w||Y!==h){w=W;h=Y;cv.width=w*d;cv.height=h*d}
- boxes=art.map((e,i)=>{const r=e.getBoundingClientRect(),y=r.top-top;if(!i||i===S-1){const k=Math.min(r.height/404,(w>760?w*.42:w-40)/400);return[w>760?w-400*k-Math.max(24,(w-1200)/2+24):(w-400*k)/2,y+r.height-400*k,k]}if(framed[i]){shapes[i]=frame(r.width,r.height);return[r.left,y,1,r.height]}const k=Math.min(r.width,r.height)/400;return[r.left+(r.width-400*k)/2,y+(r.height-400*k)/2,k]});
+ boxes=art.map((e,i)=>{const r=e.getBoundingClientRect(),y=r.top-top;if(!i||i===S-1){const k=Math.min(r.height/404,(w>760?w*.42:w-40)/400);return[w>760?w-400*k-Math.max(24,(w-1200)/2+24):(w-400*k)/2,y+r.height-400*k,k]}if(framed[i]){shapes[i]=(e.closest('.onapp')?answer:frame)(r.width,r.height);return[r.left,y,1,r.height]}const k=Math.min(r.width,r.height)/400;return[r.left+(r.width-400*k)/2,y+(r.height-400*k)/2,k]});
  mid=boxes.map(b=>b[1]+(b[3]?b[3]/2:200*b[2]));const vh=innerHeight;mid[0]=Math.min(mid[0],vh/2+vh*.05);mid[S-1]=Math.min(mid[S-1],root.scrollHeight-vh*.45);cur=want();paint()};
 const mix=(a,b,t)=>a===b?a:[0,1,2].map(i=>Math.round(a[i]+(b[i]-a[i])*t));
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
