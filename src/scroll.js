@@ -1,7 +1,8 @@
-// The city's lit windows rearrange as you scroll. Plain canvas, no library.
+// The city's lit windows fly from one picture to the next as the page scrolls past. Plain canvas, no library.
+// Each .art box on the page gets one picture; the canvas is drawn in page coordinates so it moves with the text.
 {
-const root=document.getElementById('scrolly'),cv=document.getElementById('lights'),cx=cv.getContext('2d');
-const txt=[...root.querySelectorAll('.step')],N=1000,S=txt.length,still=matchMedia('(prefers-reduced-motion:reduce)');
+const root=document.getElementById('flow'),cv=document.getElementById('lights'),cx=cv.getContext('2d');
+const art=[...root.querySelectorAll('.art')],N=1000,S=art.length,still=matchMedia('(prefers-reduced-motion:reduce)');
 let seed=7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
 const W=[246,244,240],G=[120,120,120],B=[143,176,255];
 const pad=(a,f)=>{while(a.length<N)a.push(f(a.length));return a.length>N?a.filter((_,i)=>Math.floor(i*N/a.length)!==Math.floor((i-1)*N/a.length)):a};
@@ -10,7 +11,7 @@ const pad=(a,f)=>{while(a.length<N)a.push(f(a.length));return a.length>N?a.filte
 const H=[[4,40,96],[48,36,168],[88,58,352,'r'],[154,52,318,'t'],[214,54,288,'s'],[276,40,196],[320,32,128],[356,40,158]];
 const dip=(k,u)=>k==='r'?9*Math.pow(2*u-1,2):k==='t'?Math.abs(u-.6)*20:0;
 const far=[];for(let x=-1400;x<1800;){const b=Math.round(20+R()*26),t=R(),l=[];for(let y=10;y<100;y+=9)for(let i=5;i<b-4;i+=8)if(R()<.2)l.push([x+i,y]);far.push([x,b,t,l]);x+=b}
-const town=v=>{const k=box[2],tall=w>760?22:64,L=-box[0]/k,E=(w-box[0])/k;cx.save();cx.globalAlpha=v;cx.translate(box[0],box[1]);cx.scale(k,k);cx.lineWidth=1/k;cx.lineJoin='round';
+const town=box=>{const k=box[2],tall=w>760?22:64,L=-box[0]/k,E=(w-box[0])/k;cx.save();cx.translate(box[0],box[1]);cx.scale(k,k);cx.lineWidth=1/k;cx.lineJoin='round';
  for(const[x,b,t,l]of far){if(x+b<L||x>E)continue;const q=26+t*tall;cx.fillStyle='#050505';cx.strokeStyle='#2b2a27';cx.fillRect(x,400-q,b,q);cx.strokeRect(x,400-q,b,q);cx.fillStyle='#5c5a55';for(const[X,y]of l)if(y<q-6)cx.fillRect(X-1.3,400-y-1.3,2.6,2.6)}
  cx.strokeStyle='#66645f';
  for(const[x,b,q,s]of H){const T=400-q,n=Math.floor(b/9),e=s==='t'?.6:s==='s'?4/6:(n-1)/n;
@@ -61,24 +62,32 @@ const scales=()=>{const a=[],L=(x,y,X,Y,s=3.8,c=W,o=.9,gap=5.5)=>{const n=Math.m
 // The city again, with the round tower's windows spelling HELLO.
 const WORD=['#..#','#..#','####','#..#','#..#','','####','#...','###.','#...','####','','#...','#...','#...','#...','####','','#...','#...','#...','#...','####','','####','#..#','#..#','#..#','####'];
 const dust=()=>[R()*400,R()*400,1.6,G,.0];
-const first=pad(city(),dust),shapes=[first,pad(page(),dust),pad(chart(),dust),pad(glyph(),dust),pad(seats(),dust),pad(knot(),dust),pad(scales(),dust),first.map(p=>{if(!p[4])return p;const c=p[6],on=c&&WORD[c[1]-2]?.[c[0]-1]==='#';return[p[0],p[1],on?6.4:5,on?B:W,on?1:c?.1:.16+R()*.45,p[5]]})];
+const first=pad(city(),dust),shapes=[first,pad(knot(),dust),pad(page(),dust),pad(scales(),dust),pad(chart(),dust),pad(glyph(),dust),pad(seats(),dust),first.map(p=>{if(!p[4])return p;const c=p[6],on=c&&WORD[c[1]-2]?.[c[0]-1]==='#';return[p[0],p[1],on?6.4:5,on?B:W,on?1:c?.1:.16+R()*.45,p[5]]})];
 const order=first.map(()=>R()),swing=first.map(()=>R()-.5),wake=first.map(()=>R()),fly=first.map(()=>[R()-.5,R(),R()*2-1]);
 // 0 to 1: a calmer, brighter drift from one picture to the next, used by the button on the first screen
 self.scatter=0;
-let w=0,h=0,box,cur=-1,raf=0;
-const want=()=>{const r=root.getBoundingClientRect();return Math.max(0,Math.min(S-1,-r.top/((r.height-innerHeight)/(S-1))||0))};
-const size=()=>{const d=Math.min(devicePixelRatio||1,2);w=cv.clientWidth;h=cv.clientHeight;if(!w)return;cv.width=w*d;cv.height=h*d;cx.setTransform(d,0,0,d,0,0);
- const wide=w>760,s=wide?Math.min(w*.44,h*.74,560):Math.min(w-32,h*.44);box=wide?[w*.94-s-Math.max(0,(w-1240)/2),h*.92-s,s/400]:[(w-s)/2,h-s-14,s/400];paint()};
+let w=0,h=0,boxes=[],mid=[],off=0,cur=-1,raf=0;
+// Where the page is: 0 = first picture, 1 = second, with the flight between them in the fraction.
+const want=()=>{const vh=innerHeight,y=scrollY+vh/2;let c=0;for(let i=0;i<S-1;i++){let a=mid[i]+vh*.16,z=mid[i+1]-vh*.2;if(z-a<vh*.3){const m=(a+z)/2;a=m-vh*.15;z=m+vh*.15}if(y>=z)c=i+1;else{if(y>a)c=i+(y-a)/(z-a);break}}return c};
+const size=()=>{if(!cv.clientWidth)return w=0;const d=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,Y=cv.clientHeight,top=root.getBoundingClientRect().top;
+ if(W!==w||Y!==h){w=W;h=Y;cv.width=w*d;cv.height=h*d}
+ boxes=art.map((e,i)=>{const r=e.getBoundingClientRect(),city=!i||i===S-1,s=Math.min(r.width,r.height),k=s/400;return[r.left+(r.width-400*k)*(city&&w>760?1:.5),r.top-top+(city?r.height-400*k:(r.height-400*k)/2),k]});
+ mid=boxes.map(b=>b[1]+200*b[2]);const vh=innerHeight;mid[0]=Math.min(mid[0],vh/2+vh*.05);mid[S-1]=Math.min(mid[S-1],root.scrollHeight-vh*.45);cur=want();paint()};
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-const paint=()=>{if(!w)return;cx.clearRect(0,0,w,h);const i=Math.min(S-2,Math.floor(cur)),f=cur-i,A=shapes[i],Z=shapes[i+1],k=box[2],v=Math.max(0,Math.min(1,Math.max(1.3-cur*2.6,(cur-S+1.5)*2.6)));if(v>0)town(Math.min(1,v));
- for(let n=0;n<N;n++){let t=Math.max(0,Math.min(1,(f-.2-order[n]*.22)/.42));t=still.matches?+(f>.5):ease(t);const a=A[n],z=Z[n],m=Math.sin(t*Math.PI),b=m*swing[n]*150*(1-self.scatter*.65),e=self.scatter*m,F=fly[n],X=e*F[0]*box[2]*70,Y=-e*(.3+F[1])*box[2]*55;
-  let o=a[4]+(z[4]-a[4])*t;if(e&&o>.02)o+=(1-o)*e*.6;if(i===0&&t<1){const on=Math.max(.13,Math.min(1,(.44+f*5-wake[n])*4));o*=on+(1-on)*t}
-  if(o<.02)continue;const c=t<.5?a[3]:z[3],s=(a[2]+(z[2]-a[2])*t)*k*(1+e*.15),sw=s*((a[5]||1)+((z[5]||1)-(a[5]||1))*t);cx.fillStyle=`rgba(${c[0]},${c[1]},${c[2]},${o})`;cx.fillRect(box[0]+(a[0]+(z[0]-a[0])*t+b)*k-sw/2+X,box[1]+(a[1]+(z[1]-a[1])*t-Math.abs(b)*.5)*k-s/2+Y,sw,s)}
- txt.forEach((e,n)=>{const o=still.matches?+(Math.round(cur)===n):Math.max(0,Math.min(1,1.9-Math.abs(cur-n)*4.6));e.style.opacity=o;e.style.visibility=o?'visible':'hidden';e.style.transform=still.matches?'':n?`translateY(${(n-cur)*90}px) scale(${1-Math.min(.12,Math.abs(n-cur)*.3)})`:`translateY(${-cur*70}px)`})};
-const tick=()=>{raf=0;const t=want();cur=still.matches||cur<0||Math.abs(t-cur)<.002?t:cur+(t-cur)*.22;paint();if(cur!==t)raf=requestAnimationFrame(tick)};
+const paint=()=>{if(!w)return;const d=cv.width/w;off=Math.round(Math.max(0,Math.min(root.offsetHeight-h,scrollY-(h-innerHeight)/2)));cv.style.transform=`translateY(${off}px)`;
+ cx.setTransform(d,0,0,d,0,0);cx.clearRect(0,0,w,h);cx.setTransform(d,0,0,d,0,-off*d);
+ for(const b of[boxes[0],boxes[S-1]])if(b[1]<off+h&&b[1]+400*b[2]>off)town(b);
+ // Every picture stays faintly drawn, like windows with the lights off, until the lit ones arrive.
+ for(let j=1;j<S-1;j++){const q=boxes[j],k=q[2];if(q[1]>off+h||q[1]+400*k<off)continue;for(const p of shapes[j])if(p[4]>.02){cx.fillStyle=`rgba(${p[3][0]},${p[3][1]},${p[3][2]},${p[4]*(j>3?.42:.24)})`;cx.fillRect(q[0]+(p[0]-p[2]/2)*k,q[1]+(p[1]-p[2]/2)*k,p[2]*k,p[2]*k)}}
+ const i=Math.min(S-2,Math.floor(cur)),f=cur-i,A=shapes[i],Z=shapes[i+1],P=boxes[i],Q=boxes[i+1];
+ for(let n=0;n<N;n++){let t=Math.max(0,Math.min(1,(f-order[n]*.4)/.6));t=still.matches?+(f>.5):ease(t);const a=A[n],z=Z[n],m=Math.sin(t*Math.PI),k=P[2]+(Q[2]-P[2])*t,b=m*swing[n]*150*(1-self.scatter*.65),e=self.scatter*m,F=fly[n];
+  let o=a[4]+(z[4]-a[4])*t;if(i===0&&t<1){const on=Math.max(.13,Math.min(1,(.44+f*5-wake[n])*4));o*=on+(1-on)*t}o*=1-(w>760?.5:.72)*m;if(e&&o>.02)o+=(1-o)*e*.4;
+  if(o<.02)continue;const x0=P[0]+a[0]*P[2],y0=P[1]+a[1]*P[2],X=x0+(Q[0]+z[0]*Q[2]-x0)*t+b*k+e*F[0]*k*70,Y=y0+(Q[1]+z[1]*Q[2]-y0)*t-Math.abs(b)*.5*k-e*(.3+F[1])*k*55;if(Y<off-9||Y>off+h+9)continue;
+  const c=t<.5?a[3]:z[3],s=(a[2]+(z[2]-a[2])*t)*k*(1+e*.15),sw=s*((a[5]||1)+((z[5]||1)-(a[5]||1))*t);cx.fillStyle=`rgba(${c[0]},${c[1]},${c[2]},${o})`;cx.fillRect(X-sw/2,Y-s/2,sw,s)}};
+const tick=()=>{raf=0;const t=want();cur=still.matches||cur<0||Math.abs(t-cur)<.002?t:cur+(t-cur)*.25;paint();if(cur!==t)raf=requestAnimationFrame(tick)};
 const go=()=>{if(!raf)raf=requestAnimationFrame(tick)};
-root.classList.add('on');cur=want();
+root.classList.add('on');
 // Now and then somebody switches a light on or off.
 setInterval(()=>{if(still.matches||document.hidden||!cv.clientWidth||cur>.2)return;for(let i=0;i<4;i++)wake[Math.floor(R()*N)]=R();go()},900);
-const ro=new ResizeObserver(size);ro.observe(cv);addEventListener('scroll',go,{passive:true});still.addEventListener?.('change',go);
+const ro=new ResizeObserver(size);ro.observe(cv);ro.observe(root);addEventListener('scroll',go,{passive:true});still.addEventListener?.('change',go);
 }
